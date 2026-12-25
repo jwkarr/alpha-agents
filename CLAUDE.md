@@ -320,6 +320,7 @@ python scripts/fetch_databento.py --symbol NQ.c.0 --start 2024-06-03 --end 2024-
 | `render_chart.py` | Dark-theme candlestick PNG |
 | `report.py` | Interactive offline Plotly HTML per strategy |
 | `conformance.py` | Standalone truncation gate |
+| `prop_firms.py` | **Prop firm evaluation simulator** — test strategies against real firm rules |
 
 ---
 
@@ -371,6 +372,50 @@ python scripts/fetch_databento.py --symbol NQ.c.0 --start 2024-06-03 --end 2024-
 This system is based on the **Alpha Agents AI Trading Floor** platform
 ([alphaagents.ai](https://alphaagents.ai)). The training material covers setting up
 the full AI-powered trading intelligence system with specialized quant agents.
+
+---
+
+## Prop Firm Evaluation Simulator (`scripts/prop_firms.py`)
+
+Test backtested strategies against real prop firm evaluation rules. See `PROP_FIRMS.md` for
+the full rules reference.
+
+### Quick Start
+```bash
+# List all firms and account sizes:
+python scripts/prop_firms.py --list
+
+# Test one strategy against one firm:
+python scripts/prop_firms.py --results results/NQ_5m_orb_breakout.json --firm bulenox --size 50000
+
+# Test against ALL algo-friendly firms at $50K:
+python scripts/prop_firms.py --results results/NQ_5m_orb_breakout.json --firm all --size 50000
+
+# Full scan (every firm x every account size):
+python scripts/prop_firms.py --results results/NQ_5m_orb_breakout.json --scan
+
+# Verbose (day-by-day log):
+python scripts/prop_firms.py --results results/NQ_5m_orb_breakout.json --firm bulenox --size 50000 -v
+```
+
+### Algo-Friendly Firms (7 supported)
+| Firm | Slug | Payout | Sizes |
+|------|------|--------|-------|
+| Bulenox | `bulenox` | 100% first $10K, 90/10 | $10K-$250K |
+| FundedNext | `fundednext` | 95/5 | $25K-$200K |
+| MyFundedFutures | `mffu` | 90/10 | $25K-$150K |
+| Tradeify | `tradeify` | 90/10 | $25K-$150K |
+| FTMO Futures | `ftmo` | 90/10 | $50K-$150K (Growth + Pro) |
+| Topstep | `topstep` | 90/10 | $50K-$150K |
+| TradeDay | `tradeday` | 80/50 or 90/10 | $10K-$150K |
+
+### What It Simulates
+- **EOD trailing drawdown** (floor moves up at session close)
+- **Intraday trailing drawdown** (floor moves up on every new peak)
+- **Daily loss limits** (Tradeify Growth)
+- **Consistency rules** (hard: Bulenox/Topstep/TradeDay; soft: FundedNext)
+- **Profit target tracking** with day-by-day progress
+- **Rescaling** (backtest results auto-scale to any account size)
 
 ---
 
