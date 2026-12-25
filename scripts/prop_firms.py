@@ -786,7 +786,7 @@ Examples:
     print(f"\n  Source: {results_path.name}")
     print(f"  Strategy: {data.get('strategy', '?')} on {data.get('ticker', '?')} ({data.get('bar', '?')})")
     print(f"  Backtest capital: ${capital:,.0f}  |  Bars: {data.get('bars', '?')}")
-    print(f"  Date range: {data.get('date_range', ['?','?'])[0][:10]} → {data.get('date_range', ['?','?'])[1][:10]}")
+    print(f"  Date range: {data.get('date_range', ['?','?'])[0][:10]} -> {data.get('date_range', ['?','?'])[1][:10]}")
 
     if args.scan:
         results = scan_all(equity_curve, capital)
