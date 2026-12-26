@@ -1,0 +1,126 @@
+{
+  "title": "V2 Film — open G",
+  "category": [
+    "Supervisor",
+    "V2"
+  ],
+  "pip": {
+    "src": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/supervisor/vsl-v2-open-g/video/hook_avatar5_9x16.mp4",
+    "size": "lg",
+    "show": [
+      {
+        "start": 0,
+        "end": 9.15
+      }
+    ]
+  },
+  "audio": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/supervisor/vsl-v2-open-g/narration.mp3",
+  "aspectRatio": "16:9",
+  "theme": {
+    "background": "#0b0a12",
+    "foreground": "#e9edf2",
+    "accent": "#a78bfa"
+  },
+  "slides": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 57.77,
+      "style": "v2film",
+      "content": {
+        "label": "Open G — Prop Firms Are Built to Beat You",
+        "variant": "g"
+      }
+    },
+    {
+      "id": 2,
+      "start": 57.77,
+      "end": 109.62,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 2 — The setup (PDH break)",
+        "variant": "g"
+      }
+    },
+    {
+      "id": 3,
+      "start": 109.62,
+      "end": 130.01,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 3 — The return (+38R)",
+        "variant": "g"
+      }
+    },
+    {
+      "id": 4,
+      "start": 130.01,
+      "end": 169.99,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 4 — The problem (blown at 17)",
+        "variant": "g"
+      }
+    },
+    {
+      "id": 5,
+      "start": 169.99,
+      "end": 216.58,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 5 — The supervisor (2/5 skip)",
+        "variant": "g"
+      }
+    },
+    {
+      "id": 6,
+      "start": 216.58,
+      "end": 236.28,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 7 — Grade-4 only (+19R)",
+        "variant": "g"
+      }
+    },
+    {
+      "id": 7,
+      "start": 236.28,
+      "end": 262.2,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 8 — The two lists",
+        "variant": "g"
+      }
+    },
+    {
+      "id": 8,
+      "start": 262.2,
+      "end": 288.59,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 9 — Passes at trade five",
+        "variant": "g"
+      }
+    },
+    {
+      "id": 9,
+      "start": 288.59,
+      "end": 303.36,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 10 — The reasoning is visible",
+        "variant": "g"
+      }
+    },
+    {
+      "id": 10,
+      "start": 303.36,
+      "end": 340.33,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 11 — CTA",
+        "variant": "g"
+      }
+    }
+  ]
+}

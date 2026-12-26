@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alpha Agents · Finding An Edge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* Light, to sit inside the members area (slate text, purple accents) */
+    --bg: transparent;
+    --panel: #ffffff;
+    --panel-2: #f8fafc;
+    --line: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --purple: #7c3aed;
+    --purple-soft: #6d28d9;
+    --green: #059669;
+    --green-soft: #10b981;
+    --code-bg: #f1f5f9;
+    --radius: 16px;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; background: transparent; }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    background: transparent;
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 8px 24px 64px;
+  }
+
+  /* ---------- Brand mark ---------- */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+    margin-bottom: 24px;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--purple);
+    box-shadow: 0 0 0 5px rgba(156,106,255,0.18);
+  }
+  .brand-name {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    text-align: center;
+    padding: 24px 0 20px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--purple-soft);
+    background: rgba(156,106,255,0.12);
+    border: 1px solid rgba(156,106,255,0.32);
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  .badge .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--purple); }
+  h1 {
+    font-size: clamp(32px, 5.5vw, 50px);
+    line-height: 1.05;
+    margin: 0 0 14px;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--purple), var(--purple-soft));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Time strip ---------- */
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 28px 0 8px;
+  }
+  .chip {
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 16px;
+  }
+  .chip b { color: var(--text); font-weight: 600; }
+
+  /* ---------- Overview ---------- */
+  .overview {
+    margin: 40px 0 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+  }
+  .overview h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--purple-soft);
+  }
+  .overview ol {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: var(--muted);
+  }
+  .overview ol li { margin: 4px 0; }
+  .overview ol li b { color: var(--text); }
+
+  /* ---------- Section heading ---------- */
+  .section-label {
+    margin: 46px 0 4px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--purple-soft);
+  }
+
+  /* ---------- Steps ---------- */
+  .step {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 28px 24px 28px;
+    margin: 22px 0;
+  }
+  .step::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -16px;
+    left: 22px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 17px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--purple), #b88dff);
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(156,106,255,0.45);
+  }
+  .step h3 {
+    margin: 6px 0 6px;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .step p { color: var(--muted); margin: 8px 0; }
+  .step a { color: var(--purple-soft); }
+  .step ul { color: var(--muted); padding-left: 20px; }
+  .step ul li { margin: 5px 0; }
+
+  .step.optional { border-style: dashed; }
+  .step.optional::before {
+    background: linear-gradient(135deg, var(--green), var(--green-soft));
+    color: #042b20;
+    box-shadow: 0 6px 20px rgba(0,196,140,0.4);
+  }
+
+  /* ---------- Code blocks ---------- */
+  .code {
+    position: relative;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    color: #1e293b;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .code .cmt { color: #6b7488; }
+
+  /* ---------- Callouts ---------- */
+  .note {
+    border-left: 3px solid var(--purple);
+    background: rgba(156,106,255,0.10);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 15px;
+  }
+  .note.tip { border-left-color: var(--green); background: rgba(0,196,140,0.10); }
+  .note b { color: var(--text); }
+
+  /* ---------- Verify ---------- */
+  .verify {
+    margin-top: 44px;
+    background: linear-gradient(160deg, rgba(0,196,140,0.10), rgba(156,106,255,0.08));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+  }
+  .verify h3 { margin-top: 0; font-weight: 700; }
+  .checklist { list-style: none; padding: 0; margin: 12px 0 0; }
+  .checklist li {
+    padding: 6px 0 6px 30px;
+    position: relative;
+    color: var(--text);
+  }
+  .checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  footer a { color: var(--purple-soft); }
+  footer .brand-foot { color: var(--text); font-weight: 600; }
+</style>
+<style>
+  .src { display:grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; }
+  .src .card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .src .card h4 { margin: 0 0 4px; font-size: 17px; }
+  .src .card h4 a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--purple); }
+  .src .card .url { font-size: 13px; color: var(--purple-soft); margin-bottom: 6px; display:block; }
+  .src .card p { margin: 4px 0; font-size: 15px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin: 12px 0 4px; }
+  .tags span { font-size: 13px; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .ex { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+  .ex:first-of-type { border-top: 0; margin-top: 6px; padding-top: 0; }
+  .ex h4 { margin: 0 0 4px; font-size: 17px; }
+  .ex .cite { font-size: 13px; color: var(--muted); font-style: italic; }
+  .ex dl { margin: 8px 0 0; display: grid; grid-template-columns: 92px 1fr; gap: 4px 12px; font-size: 15px; }
+  .ex dt { color: var(--purple-soft); font-weight: 600; }
+  .ex dd { margin: 0; color: var(--muted); }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin: 14px 0 4px; font-size: 14px; }
+  .flow span { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; color: var(--text); }
+  .flow i { color: var(--muted); font-style: normal; }
+  @media (max-width: 520px) { .ex dl { grid-template-columns: 1fr; } .step { padding: 24px 18px 20px; } }
+  .step, .overview { box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.10); }
+  .brand { display: none; }   /* the portal already shows where you are */
+  .badge { background: rgba(124,58,237,0.08); border-color: rgba(124,58,237,0.25); }
+  .note { background: rgba(124,58,237,0.06); color: var(--muted); }
+  .note.tip { background: rgba(5,150,105,0.07); }
+  .verify { background: linear-gradient(160deg, rgba(5,150,105,0.07), rgba(124,58,237,0.06)); }
+  .step.optional::before { color: #fff; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="brand"><span class="brand-dot"></span><span class="brand-name">Alpha Agents</span></div>
+
+    <header class="hero">
+      <div class="badge"><span class="dot"></span>Finding An Edge</div>
+      <h1>Where Institutions <span class="grad">Find Their Edges</span></h1>
+      <p class="subtitle">Most strategies that run on bank and fund desks don't start on YouTube. They start in research papers, and nearly all of those papers are free. Here's where to look, what to pull out of a paper, and how one paper turns into several strategies you can test.</p>
+      <div class="meta-strip">
+        <span class="chip">📄 <b>Free sources</b></span>
+        <span class="chip">⏱️ <b>~10 minute read</b></span>
+        <span class="chip">🧪 <b>Ends with a testable idea</b></span>
+      </div>
+    </header>
+
+    <section class="overview">
+      <h2>The idea in one line</h2>
+      <p style="margin:6px 0 0;color:var(--muted);">Retail traders chase <b style="color:var(--text)">setups</b>. Institutions run <b style="color:var(--text)">validated strategies</b>, and the ideas for those strategies mostly come from published research. You don't copy the paper. You take its finding, work out <b style="color:var(--text)">why</b> it makes money, and build your own rules around that reason.</p>
+      <div class="flow"><span>Paper</span><i>→</i><span>The finding</span><i>→</i><span>The why</span><i>→</i><span>Many strategies</span><i>→</i><span>Backtest</span></div>
+    </section>
+
+    <div class="section-label">Step 1 · Where to look</div>
+
+    <div class="step" data-num="1">
+      <h3>The places worth your time</h3>
+      <p>Start with the first one. It's where most desk researchers go first, and you can read almost everything on it for free.</p>
+      <div class="src">
+        <div class="card">
+          <h4><a href="https://www.ssrn.com" target="_blank" rel="noopener">SSRN (Social Science Research Network)</a></h4>
+          <span class="url">ssrn.com</span>
+          <p>The biggest free library of finance papers, from academics and from people in the industry. Papers often show up here years before a journal prints them. Search by keyword, then sort by <b>downloads</b>: the papers practitioners actually read rise to the top. Most PDFs need only a free account.</p>
+        </div>
+        <div class="card">
+          <h4><a href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar</a></h4>
+          <span class="url">scholar.google.com</span>
+          <p>Searches every journal at once. Two features make it worth using: <b>"Cited by"</b> shows you the newer papers that tested, extended or challenged an older idea, and the <b>[PDF]</b> link on the right usually points at a free copy.</p>
+        </div>
+        <div class="card">
+          <h4><a href="https://arxiv.org/archive/q-fin" target="_blank" rel="noopener">arXiv: Quantitative Finance</a></h4>
+          <span class="url">arxiv.org/archive/q-fin</span>
+          <p>Free, more mathematical and more recent. The <b>Trading and Market Microstructure</b> and <b>Statistical Finance</b> sections are the most useful for intraday and futures ideas.</p>
+        </div>
+        <div class="card">
+          <h4><a href="https://quantpedia.com" target="_blank" rel="noopener">Quantpedia</a></h4>
+          <span class="url">quantpedia.com</span>
+          <p>A catalogue of documented strategies, each one linked back to the papers behind it. The free tier is a fast way to see what kinds of edges exist before you go digging for the source.</p>
+        </div>
+        <div class="card">
+          <h4><a href="https://www.nber.org/papers" target="_blank" rel="noopener">NBER Working Papers</a> · <a href="https://alphaarchitect.com/blog/" target="_blank" rel="noopener">Alpha Architect</a></h4>
+          <span class="url">nber.org/papers · alphaarchitect.com/blog</span>
+          <p>NBER publishes working papers from top economists. Alpha Architect writes plain-English summaries of academic finance papers, with links to the originals. It's a good way to skim a lot of ideas quickly.</p>
+        </div>
+      </div>
+      <div class="note tip">💡 <b>Two kinds of research, both useful.</b> <b>Academic</b> papers come from university researchers and are usually peer reviewed. <b>Industry</b> papers come from traders and fund managers and are often more practical: a specific instrument, timeframe and set of rules.</div>
+    </div>
+
+    <div class="step" data-num="2">
+      <h3>What to type in the search box</h3>
+      <p>Search for the <b>market behaviour</b> you're interested in, not for "profitable strategy". These terms are good starting points:</p>
+      <div class="tags">
+        <span>intraday momentum</span><span>opening range</span><span>VWAP</span><span>overnight returns</span>
+        <span>post-earnings announcement drift</span><span>time-series momentum</span><span>short-term reversal</span>
+        <span>volatility targeting</span><span>turn of the month</span><span>pre-FOMC drift</span>
+        <span>futures trend following</span><span>market microstructure</span>
+      </div>
+      <p>Add the instrument you trade ("E-mini", "Nasdaq futures", "crude oil", "small caps") to narrow it down. On SSRN, look at a paper's <b>references</b> and its <b>"cited by"</b> list: one good paper usually leads to five more.</p>
+    </div>
+
+    <div class="section-label">Step 2 · How to read a paper</div>
+
+    <div class="step" data-num="3">
+      <h3>You don't read 40 pages. You pull out three things.</h3>
+      <p>Download the PDF, drop it into Claude Code, and get these out of it:</p>
+      <ul>
+        <li><b>The finding.</b> What did they observe, on what market, over what years? One or two sentences.</li>
+        <li><b>The why.</b> What is the reason this should keep making money? Who is on the other side of the trade, and why are they forced or slow to act? <b>This is the part you're after.</b></li>
+        <li><b>What would kill it.</b> If the reason went away (a rule change, more competition, a change in who trades when), the edge would go away too. Knowing this tells you when to stop trading it.</li>
+      </ul>
+      <div class="note"><b>Don't copy the paper's exact rules.</b> Once a strategy is published, its precise version tends to stop working (alpha decay). The <b>reason</b> behind it usually lasts much longer. Build new rules on top of that reason, then try them on a different instrument, timeframe or market.</div>
+    </div>
+
+    <div class="step" data-num="4">
+      <h3>Turn the why into rules: three boxes</h3>
+      <p>Every strategy needs all three filled in, and specifically enough that a computer could follow them:</p>
+      <ul>
+        <li><b>Entry.</b> The exact condition for opening a position.</li>
+        <li><b>Exit.</b> A stop loss, a take profit, and usually a <b>time exit</b> as well ("close at 3:30 if neither was hit").</li>
+        <li><b>Position size.</b> Test with <b>one contract</b> while you build it. To trade it live, consider <b>volatility targeting</b>: risk the same dollar amount every trade, so you trade fewer contracts on wild days and more on quiet ones.</li>
+      </ul>
+      <div class="note tip">💡 <b>Keep it simple.</b> Simple rules have fewer ways to break and are harder to overfit. Many of the strategies that make money on trading desks are surprisingly plain.</div>
+    </div>
+
+    <div class="section-label">Step 3 · Four worked examples</div>
+
+    <div class="step" data-num="5">
+      <h3>From paper to testable idea</h3>
+      <p>Look these up by title on SSRN or Google Scholar. Each one gives you a "why" you can build several strategies around.</p>
+
+      <div class="ex">
+        <h4>Intraday momentum → the opening range breakout</h4>
+        <div class="cite">"Market Intraday Momentum", Gao, Han, Li &amp; Zhou (Journal of Financial Economics, 2018)</div>
+        <dl>
+          <dt>Finding</dt><dd>The overnight move plus the first 30 minutes of the session helps predict the direction of the last 30 minutes.</dd>
+          <dt>Why</dt><dd>News and earnings pile up overnight, but many large players can only act once the cash session opens. That backlog of orders shows up as a buy/sell imbalance early in the day, and the market can't absorb it all at once.</dd>
+          <dt>Ideas</dt><dd>A 9:30–10:00 opening range breakout (long when price closes above the range high, stop at the range low, 1:1 to 1:2 target, flat by late afternoon). Compare long-only against both directions. Try a breakout during the overnight session too.</dd>
+        </dl>
+      </div>
+
+      <div class="ex">
+        <h4>VWAP trend following</h4>
+        <div class="cite">"Volume Weighted Average Price (VWAP): The Holy Grail for Day Trading Systems", Zarattini &amp; Aziz (industry paper, 2023)</div>
+        <dl>
+          <dt>Finding</dt><dd>On QQQ, using 1-minute bars, being long above session VWAP and short below it, and exiting when price crosses back, produced strong returns over the period they tested.</dd>
+          <dt>Why</dt><dd>Large institutions execute through VWAP algorithms that trade in step with volume. When price crosses VWAP, a lot of that order flow leans the same way and strengthens the move.</dd>
+          <dt>Ideas</dt><dd>Run the same logic on NQ, ES, crude oil or single stocks: anything where institutions execute with VWAP. Test VWAP anchored to the open against the prior day's VWAP.</dd>
+        </dl>
+      </div>
+
+      <div class="ex">
+        <h4>Post-earnings announcement drift</h4>
+        <div class="cite">Ball &amp; Brown (1968) · Bernard &amp; Thomas (1989) · Livnat &amp; Mendenhall (2006)</div>
+        <dl>
+          <dt>Finding</dt><dd>After a positive earnings surprise, a stock tends to keep drifting up for weeks, often around 60 trading days. A negative surprise does the same downward. The drift is stronger when actual earnings beat the analyst consensus.</dd>
+          <dt>Why</dt><dd>Information spreads slowly, especially for stocks few analysts follow. Funds that want a big position can't buy it all in one day, so they spread their buying over weeks.</dd>
+          <dt>Ideas</dt><dd>Go long the day after a beat with a positive price reaction, and hold for a fixed time. Focus on small and mid caps (the effect is weak in mega caps). Try European stocks. Be careful on the short side, because companies often warn ahead of bad numbers.</dd>
+        </dl>
+      </div>
+
+      <div class="ex">
+        <h4>Overnight vs. intraday returns</h4>
+        <div class="cite">"Return Differences between Trading and Non-trading Hours: Like Night and Day", Cliff, Cooper &amp; Gulen (2008)</div>
+        <dl>
+          <dt>Finding</dt><dd>For major US equity indices, most of the long-run return has come overnight (close to open), not during the trading day.</dd>
+          <dt>Why</dt><dd>There are competing explanations: a reward for carrying risk while the market is shut, and thin overnight liquidity that overreacts to news and then partly reverses during the day.</dd>
+          <dt>Ideas</dt><dd>Go long at the close and exit at the open as a baseline. Then combine it with the first example: an opening range breakout that runs only during the overnight session.</dd>
+        </dl>
+      </div>
+      <div class="note"><b>For position sizing:</b> look up "Volatility-Managed Portfolios" (Moreira &amp; Muir, 2017) and "The Impact of Volatility Targeting" (Harvey et al., 2018). They're the research behind sizing by volatility.</div>
+    </div>
+
+    <div class="verify">
+      <h3>✅ You've found an edge worth testing if…</h3>
+      <ul class="checklist">
+        <li>You can say <b>why</b> it should make money in one sentence, without mentioning a chart pattern</li>
+        <li>You know <b>what would make it stop working</b></li>
+        <li>Entry, exit and position size are specific enough for a computer to follow</li>
+        <li>You've written at least two variations: a different instrument, timeframe or session</li>
+      </ul>
+      <p style="margin:16px 0 0;color:var(--muted);">Next step: code the rules and backtest them. Build on in-sample data, confirm on out-of-sample data you haven't touched, and only then think about trading it live. The <b>AI Trading Floor</b> module walks you through that part.</p>
+    </div>
+
+    <footer>
+      <span class="brand-foot">Alpha Agents</span> · Finding An Edge<br />
+      Educational content only, not investment advice. Past results in published research do not guarantee future returns.
+    </footer>
+
+  </div>
+</body>
+</html>

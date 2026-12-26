@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alpha Agents · Getting Started with Claude Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* Alpha Agents palette, adapted for a dark canvas */
+    --bg: #0d0f17;
+    --panel: #161925;
+    --panel-2: #1c2030;
+    --line: #2a2f42;
+    --text: #eef0f6;
+    --muted: #9aa3b8;
+    --purple: #9c6aff;        /* brand primary */
+    --purple-soft: #c598ff;   /* lighter purple for text/links */
+    --green: #00c48c;         /* brand secondary */
+    --green-soft: #4be3b6;
+    --code-bg: #090b12;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    background:
+      radial-gradient(1200px 600px at 18% -12%, rgba(156,106,255,0.16), transparent 60%),
+      radial-gradient(1000px 520px at 100% 0%, rgba(0,196,140,0.10), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 24px 96px;
+  }
+
+  /* ---------- Brand mark ---------- */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+    margin-bottom: 24px;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--purple);
+    box-shadow: 0 0 0 5px rgba(156,106,255,0.18);
+  }
+  .brand-name {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    text-align: center;
+    padding: 24px 0 20px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--purple-soft);
+    background: rgba(156,106,255,0.12);
+    border: 1px solid rgba(156,106,255,0.32);
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  .badge .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--purple); }
+  h1 {
+    font-size: clamp(32px, 5.5vw, 50px);
+    line-height: 1.05;
+    margin: 0 0 14px;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--purple), var(--purple-soft));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Time strip ---------- */
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 28px 0 8px;
+  }
+  .chip {
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 16px;
+  }
+  .chip b { color: var(--text); font-weight: 600; }
+
+  /* ---------- Overview ---------- */
+  .overview {
+    margin: 40px 0 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+  }
+  .overview h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--purple-soft);
+  }
+  .overview ol {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: var(--muted);
+  }
+  .overview ol li { margin: 4px 0; }
+  .overview ol li b { color: var(--text); }
+
+  /* ---------- Section heading ---------- */
+  .section-label {
+    margin: 46px 0 4px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--purple-soft);
+  }
+
+  /* ---------- Steps ---------- */
+  .step {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 28px 24px 28px;
+    margin: 22px 0;
+  }
+  .step::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -16px;
+    left: 22px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 17px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--purple), #b88dff);
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(156,106,255,0.45);
+  }
+  .step h3 {
+    margin: 6px 0 6px;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .step p { color: var(--muted); margin: 8px 0; }
+  .step a { color: var(--purple-soft); }
+  .step ul { color: var(--muted); padding-left: 20px; }
+  .step ul li { margin: 5px 0; }
+
+  .step.optional { border-style: dashed; }
+  .step.optional::before {
+    background: linear-gradient(135deg, var(--green), var(--green-soft));
+    color: #042b20;
+    box-shadow: 0 6px 20px rgba(0,196,140,0.4);
+  }
+
+  /* ---------- Code blocks ---------- */
+  .code {
+    position: relative;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    color: #dfe6f5;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .code .cmt { color: #6b7488; }
+
+  /* ---------- Callouts ---------- */
+  .note {
+    border-left: 3px solid var(--purple);
+    background: rgba(156,106,255,0.10);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 15px;
+  }
+  .note.tip { border-left-color: var(--green); background: rgba(0,196,140,0.10); }
+  .note b { color: var(--text); }
+
+  /* ---------- Verify ---------- */
+  .verify {
+    margin-top: 44px;
+    background: linear-gradient(160deg, rgba(0,196,140,0.10), rgba(156,106,255,0.08));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+  }
+  .verify h3 { margin-top: 0; font-weight: 700; }
+  .checklist { list-style: none; padding: 0; margin: 12px 0 0; }
+  .checklist li {
+    padding: 6px 0 6px 30px;
+    position: relative;
+    color: var(--text);
+  }
+  .checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  footer a { color: var(--purple-soft); }
+  footer .brand-foot { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">Alpha Agents</span>
+    </div>
+
+    <header class="hero">
+      <div class="badge"><span class="dot"></span>Tutorial · First Steps</div>
+      <h1>Get Up &amp; Running with <span class="grad">Claude Code</span></h1>
+      <p class="subtitle">A friendly, start-to-finish walkthrough: create your account, add the Claude Code extension to your editor, and have your first AI coding session — all without ever touching a terminal, in about 10 minutes.</p>
+
+      <div class="meta-strip">
+        <span class="chip">⏱️ <b>~10 minutes</b></span>
+        <span class="chip">💻 <b>Mac · Windows · Linux</b></span>
+        <span class="chip">🧰 <b>Just a free editor</b></span>
+      </div>
+    </header>
+
+    <section class="overview">
+      <h2>What we'll do</h2>
+      <ol>
+        <li><b>Create a Claude account</b> — so Claude Code has something to log into.</li>
+        <li><b>Download a code editor</b> — Cursor (recommended) or Visual Studio Code.</li>
+        <li><b>Install the Claude Code extension &amp; sign in</b> — Claude's graphical panel, added in three clicks. No terminal needed.</li>
+        <li><b>Run your first session</b> — ask it about a project and watch it work.</li>
+      </ol>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:14px;">Then, <b>optionally</b>, install Python when you're ready to build apps that run on your machine. (Claude Code can even do that part for you.)</p>
+    </section>
+
+    <div class="section-label">Core setup</div>
+
+    <!-- STEP 1 -->
+    <div class="step" data-num="1">
+      <h3>Create your Claude account</h3>
+      <p>Claude Code needs an account to log into. Any of these work:</p>
+      <ul>
+        <li>A <b>Claude plan</b> — Pro, Max, Team, or Enterprise (recommended). Sign up at <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>.</li>
+        <li>A <b>Claude Console</b> account for pay-as-you-go API credits — <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>.</li>
+      </ul>
+      <div class="note tip">💡 <b>Tip:</b> You don't have to choose now — Claude Code will prompt you to sign in when you install the extension (Step 3).</div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" data-num="2">
+      <h3>Download a code editor</h3>
+      <p>You'll want somewhere to open your projects and see your files. Grab one of these — we recommend <b>Cursor</b>:</p>
+      <ul>
+        <li><b>Cursor</b> (recommended) — an AI-first editor built on VS Code. Download at <a href="https://cursor.com" target="_blank" rel="noopener">cursor.com</a>.</li>
+        <li><b>Visual Studio Code</b> — the popular free editor from Microsoft. Download at <a href="https://code.visualstudio.com" target="_blank" rel="noopener">code.visualstudio.com</a>.</li>
+      </ul>
+      <div class="note tip">💡 <b>Tip:</b> Both run the Claude Code extension natively — so everything below happens in a panel right next to your files, no command line required.</div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" data-num="3">
+      <h3>Install the Claude Code extension &amp; sign in</h3>
+      <p>This is the whole install — no terminal, no Node, no Python. The <b>Claude Code extension</b> adds Claude's graphical panel right inside <b>VS Code</b> or <b>Cursor</b>: inline diffs, plan review, @-mentions of specific lines, and side-by-side conversation tabs next to your files.</p>
+      <p style="margin-bottom:4px;color:var(--text);"><b>Set it up in three clicks:</b></p>
+      <ul>
+        <li>In VS Code or Cursor, press <code>Cmd+Shift+X</code> (Mac) / <code>Ctrl+Shift+X</code> (Windows/Linux) to open <b>Extensions</b>.</li>
+        <li>Search for <b>"Claude Code"</b> and click <b>Install</b>.</li>
+        <li>Click <b>✱ Claude Code</b> in the toolbar, then <b>Sign in</b> — your browser opens to finish. That's your login done, too.</li>
+      </ul>
+      <div class="note tip">💡 <b>Heads up:</b> needs VS Code <b>1.98.0 or newer</b> (or a recent Cursor build). If the panel doesn't appear after installing, run <code>Developer: Reload Window</code> from the Command Palette.</div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step" data-num="4">
+      <h3>Run your first session</h3>
+      <p>Open your project folder in VS Code or Cursor (<code>File → Open Folder…</code>), click the <b>✱ Claude Code</b> panel, and type your prompt. Then just talk to it in plain English. Try:</p>
+      <ul>
+        <li><i>"What does this project do?"</i></li>
+        <li><i>"Add a hello-world function to the main file and explain each line."</i></li>
+        <li><i>"What can Claude Code do?"</i></li>
+      </ul>
+      <div class="note">🔒 <b>You're always in control.</b> Claude Code shows proposed changes and asks permission before editing files. Type <code>/help</code> in the panel anytime to see commands.</div>
+    </div>
+
+    <!-- VERIFY -->
+    <div class="verify">
+      <h3>✅ You're set up if…</h3>
+      <ul class="checklist">
+        <li>You can log in to your Claude account</li>
+        <li>The <b>✱ Claude Code</b> panel opens in your editor</li>
+        <li>It answered a question about your project</li>
+      </ul>
+      <p style="margin: 16px 0 0; color: var(--muted);">All three? You're done with the essentials. 🎉 The step below is optional — only when you start building.</p>
+    </div>
+
+    <div class="section-label">Optional · when you're ready to build</div>
+
+    <p style="color:var(--muted);margin:6px 0 0;">You don't need this to use Claude Code. You'll want <b>Python</b> once you build apps that <i>run</i> on your machine — and you can literally ask Claude Code to set it up for you (<i>"install Python for this project"</i>).</p>
+
+    <!-- OPTIONAL -->
+    <div class="step optional" data-num="🐍">
+      <h3>Install Python — for backends, scripts &amp; automation</h3>
+      <p>Python runs servers, data work, and the kind of projects you'll build here. Get <b>3.11 or newer</b> from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a>.</p>
+      <div class="note">⚠️ <b>Windows:</b> on the first installer screen, tick <b>"Add Python to PATH"</b> before clicking Install — it saves real headaches later.</div>
+      <p>Confirm it worked — just ask Claude Code <i>"what Python version is installed?"</i>, or run this in your editor's built-in terminal:</p>
+      <div class="code">python3 --version   <span class="cmt"># Windows may use: python --version</span></div>
+    </div>
+
+    <footer>
+      <span class="brand-foot">Alpha Agents</span> · Claude Code setup walkthrough<br />
+      Official docs: <a href="https://code.claude.com/docs" target="_blank" rel="noopener">code.claude.com/docs</a>
+    </footer>
+
+  </div>
+</body>
+</html>

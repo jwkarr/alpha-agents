@@ -1,0 +1,330 @@
+{
+  "title": "Breakouts, Gaps & Momentum (synced)",
+  "audio": "narration.m4a",
+  "aspectRatio": "9:16",
+  "theme": "midnight",
+  "slides": [
+    {
+      "id": 1,
+      "start": 4.07,
+      "end": 17.44,
+      "style": "title",
+      "content": {
+        "eyebrow": "Module \u00b7 Directional families",
+        "title": "Breakouts, Gaps & Momentum.",
+        "subtitle": "Something changed \u2014 ride it."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 2,
+      "start": 17.44,
+      "end": 21.42,
+      "style": "highlight",
+      "content": {
+        "before": "The most popular strategies out there \u2014",
+        "highlight": "and the easiest to get wrong."
+      }
+    },
+    {
+      "id": 3,
+      "start": 21.42,
+      "end": 26.32,
+      "style": "title",
+      "content": {
+        "eyebrow": "Part 1",
+        "ghost": "01",
+        "title": "Breakouts.",
+        "subtitle": "Price escapes the range."
+      }
+    },
+    {
+      "id": 4,
+      "start": 26.32,
+      "end": 50.58,
+      "style": "chart",
+      "content": {
+        "chart": "DYN.json",
+        "reveal": "full",
+        "area": true,
+        "base": {
+          "from": "2023-11-13",
+          "to": "2024-01-02",
+          "low": 9.6,
+          "high": 13.95
+        },
+        "trade": {
+          "entry": {
+            "date": "2024-01-03",
+            "price": 14.0
+          },
+          "exit": {
+            "date": "2024-02-05",
+            "price": 21.88,
+            "label": "+56%",
+            "tone": "good"
+          }
+        },
+        "captions": [
+          {
+            "at": 26.32,
+            "text": "Range-bound for weeks \u2014 building energy inside the box."
+          },
+          {
+            "at": 32.84,
+            "text": "Then it punches out of the box on heavy volume."
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "start": 50.58,
+      "end": 63.63,
+      "style": "highlight",
+      "content": {
+        "before": "Everyone can see the box \u2014",
+        "highlight": "so a lot of breakouts are fake."
+      }
+    },
+    {
+      "id": 6,
+      "start": 63.63,
+      "end": 75.67,
+      "style": "chartcompare",
+      "content": {
+        "chart": "clean-uptrend.json",
+        "heading": "Same breakout \u2014 one has volume, one doesn't",
+        "left": {
+          "tone": "good",
+          "tag": "REAL \u00b7 volume",
+          "stat": "institutions in",
+          "indicators": [
+            20
+          ],
+          "trades": [
+            {
+              "i": 13,
+              "win": true
+            }
+          ]
+        },
+        "right": {
+          "tone": "bad",
+          "tag": "FAKE \u00b7 no volume",
+          "stat": "retail noise",
+          "indicators": [
+            20
+          ],
+          "trades": [
+            {
+              "i": 13,
+              "win": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "start": 75.67,
+      "end": 78.92,
+      "style": "highlight",
+      "content": {
+        "before": "Volume is the defense \u2014",
+        "highlight": "it confirms institutions are behind the move."
+      }
+    },
+    {
+      "id": 8,
+      "start": 78.92,
+      "end": 107.59,
+      "style": "title",
+      "content": {
+        "eyebrow": "Part 2",
+        "ghost": "02",
+        "title": "Gaps.",
+        "subtitle": "A catalyst reprices the stock overnight."
+      }
+    },
+    {
+      "id": 9,
+      "start": 107.59,
+      "end": 126.61,
+      "style": "chart",
+      "content": {
+        "chart": "clean-uptrend.json",
+        "reveal": "full",
+        "markers": [
+          {
+            "index": 11,
+            "label": "GAP",
+            "kind": "entry"
+          },
+          {
+            "index": 70,
+            "label": "+18%",
+            "kind": "exit"
+          }
+        ],
+        "captions": [
+          {
+            "at": 107.59,
+            "text": "Gap up on earnings\u2026"
+          },
+          {
+            "at": 113.79,
+            "text": "\u2026then drifts up for weeks. Post-earnings drift."
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "start": 126.61,
+      "end": 149.51,
+      "style": "compare",
+      "content": {
+        "heading": "Bigger gap is NOT a better signal",
+        "cells": [
+          {
+            "label": "15% gap",
+            "value": "priced in",
+            "tone": "bad"
+          },
+          {
+            "label": "2% gap",
+            "value": "drifts more",
+            "tone": "good"
+          }
+        ],
+        "footnote": "The big move is already absorbed \u2014 moderate gaps leave room to run."
+      }
+    },
+    {
+      "id": 11,
+      "start": 149.51,
+      "end": 155.13,
+      "style": "title",
+      "content": {
+        "eyebrow": "Part 3",
+        "ghost": "03",
+        "title": "Momentum.",
+        "subtitle": "Rank the universe. Buy the leaders."
+      }
+    },
+    {
+      "id": 12,
+      "start": 155.13,
+      "end": 182.39,
+      "style": "ranking",
+      "content": {
+        "heading": "Momentum: buy the leaders",
+        "topK": 3,
+        "items": [
+          {
+            "name": "NVDA",
+            "value": 42
+          },
+          {
+            "name": "VLCN",
+            "value": 36
+          },
+          {
+            "name": "AXON",
+            "value": 31
+          },
+          {
+            "name": "TIDE",
+            "value": 22
+          },
+          {
+            "name": "BRCN",
+            "value": 17
+          },
+          {
+            "name": "OMNI",
+            "value": 11
+          },
+          {
+            "name": "QORE",
+            "value": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "start": 182.39,
+      "end": 190.61,
+      "style": "highlight",
+      "content": {
+        "before": "30-plus years of evidence \u2014",
+        "highlight": "the leaders keep leading. It's not subtle."
+      }
+    },
+    {
+      "id": 14,
+      "start": 190.61,
+      "end": 202.27,
+      "style": "highlight",
+      "content": {
+        "before": "Same payoff as trend following:",
+        "highlight": "low win rate, big winners."
+      }
+    },
+    {
+      "id": 15,
+      "start": 202.27,
+      "end": 229.43,
+      "style": "highlight",
+      "content": {
+        "before": "So the same rule applies \u2014",
+        "highlight": "let winners run. Use a loose trailing stop."
+      }
+    },
+    {
+      "id": 16,
+      "start": 229.43,
+      "end": 257.93,
+      "style": "compare",
+      "content": {
+        "heading": "Where they fit",
+        "cells": [
+          {
+            "label": "With trend following",
+            "value": "additive",
+            "tone": "good"
+          },
+          {
+            "label": "With mean reversion",
+            "value": "uncorrelated",
+            "tone": "good"
+          }
+        ],
+        "footnote": "They ride extremes; mean reversion fades them \u2014 together they cover both behaviors."
+      }
+    },
+    {
+      "id": 17,
+      "start": 257.93,
+      "end": 304.93,
+      "style": "highlight",
+      "content": {
+        "before": "Match the strategy to the universe \u2014",
+        "highlight": "beware small-cap & low-float fakeouts."
+      }
+    },
+    {
+      "id": 18,
+      "start": 304.93,
+      "end": 317.19,
+      "style": "title",
+      "content": {
+        "eyebrow": "Next",
+        "title": "Where ideas come from.",
+        "subtitle": "Find a hypothesis before you test. See you there."
+      }
+    }
+  ]
+}

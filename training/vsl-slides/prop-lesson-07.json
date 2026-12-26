@@ -1,0 +1,29 @@
+{
+  "title": "Prop Firm Secrets — Lesson 7 — Phase Three: Escape Velocity",
+  "category": [
+    "PropAgent",
+    "Course"
+  ],
+  "aspectRatio": "16:9",
+  "audio": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/propagent/vsl-pa-lesson-07/narration.mp3",
+  "theme": {
+    "background": "#0b0a12",
+    "foreground": "#e9edf2",
+    "accent": "#a78bfa"
+  },
+  "motion": "quiet",
+  "finish": "none",
+  "_note": "One slide for the whole lesson — the `palesson` board (src/lib/palesson.js + PalessonSlide.jsx). The board itself is charts/board.json: regions, elements and beats, so a lesson is DATA rather than a fork of the component. Beat times come from charts/lesson_timing.json, written by scripts/sync_lesson.mjs from each beat's spoken `anchor`. No avatar and no talking head: the video opens on the board. motion/finish are off because the board paints its own ground.",
+  "slides": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 168.99,
+      "style": "palesson",
+      "content": {
+        "board": "board.json",
+        "timing": "lesson_timing.json"
+      }
+    }
+  ]
+}

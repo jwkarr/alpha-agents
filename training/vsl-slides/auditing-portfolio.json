@@ -1,0 +1,407 @@
+{
+  "title": "Auditing the Portfolio (synced)",
+  "audio": "narration.m4a",
+  "aspectRatio": "9:16",
+  "theme": "midnight",
+  "slides": [
+    {
+      "id": 1,
+      "start": 0.51,
+      "end": 14.69,
+      "style": "title",
+      "content": {
+        "eyebrow": "Portfolio Optimization · the most important video",
+        "title": "Auditing the Portfolio.",
+        "subtitle": "The number is gorgeous. That's the problem."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 2,
+      "start": 14.69,
+      "end": 18.55,
+      "style": "highlight",
+      "content": {
+        "before": "A gorgeous portfolio number",
+        "highlight": "is exactly when to get nervous."
+      }
+    },
+    {
+      "id": 3,
+      "start": 18.55,
+      "end": 36.97,
+      "style": "highlight",
+      "content": {
+        "before": "The audit rule doesn't go away when you build a portfolio —",
+        "highlight": "it gets stronger."
+      }
+    },
+    {
+      "id": 4,
+      "start": 36.97,
+      "end": 46.45,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bug 01",
+        "ghost": "01",
+        "title": "Selection bias stacking.",
+        "subtitle": "Every layer keeps the lucky ones."
+      }
+    },
+    {
+      "id": 5,
+      "start": 46.45,
+      "end": 74.62,
+      "style": "funnel",
+      "content": {
+        "top": {
+          "value": "1000s",
+          "label": "configurations you tested"
+        },
+        "bottom": {
+          "value": "4",
+          "label": "strategies that survived"
+        },
+        "caption": "Each layer selects for “looks spectacular” — and noise floats to the top."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 6,
+      "start": 74.62,
+      "end": 108.56,
+      "style": "checklist",
+      "content": {
+        "heading": "Count the layers",
+        "items": [
+          {
+            "text": "Idea selection — 50 → 30",
+            "at": 75.34
+          },
+          {
+            "text": "Parameter selection",
+            "at": 76.52
+          },
+          {
+            "text": "Variant selection",
+            "at": 77.92
+          },
+          {
+            "text": "Walk-forward selection — demote the failures",
+            "at": 78.84
+          },
+          {
+            "text": "Final stacking — 10 → 4",
+            "at": 80.54
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "start": 108.56,
+      "end": 130.24,
+      "style": "highlight",
+      "content": {
+        "before": "The headline sits on top of a seven-layer funnel.",
+        "highlight": "Discount it — by half."
+      }
+    },
+    {
+      "id": 8,
+      "start": 130.24,
+      "end": 151.9,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bug 02",
+        "ghost": "02",
+        "title": "Over-claiming on one event.",
+        "subtitle": "The whole diversification story rests on it."
+      }
+    },
+    {
+      "id": 9,
+      "start": 151.9,
+      "end": 164.58,
+      "style": "stat",
+      "content": {
+        "number": "1",
+        "label": "real bear quarter in the whole window"
+      },
+      "sfx": "thud"
+    },
+    {
+      "id": 10,
+      "start": 164.58,
+      "end": 196.1,
+      "style": "bullets",
+      "content": {
+        "heading": "Bear markets it has never seen",
+        "items": [
+          {
+            "text": "2008 — a year-long grind",
+            "at": 167.44
+          },
+          {
+            "text": "2020 — a five-week crash",
+            "at": 169.84
+          },
+          {
+            "text": "2022 — a slow bleed",
+            "at": 172.08
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "start": 196.1,
+      "end": 219.18,
+      "style": "highlight",
+      "content": {
+        "before": "A diversification story built on one crisis",
+        "highlight": "is a hypothesis, not a result."
+      }
+    },
+    {
+      "id": 12,
+      "start": 219.18,
+      "end": 243.14,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bug 03",
+        "ghost": "03",
+        "title": "Low correlation ≠ low beta.",
+        "subtitle": "Diversified on paper. Long the market in fact."
+      }
+    },
+    {
+      "id": 13,
+      "start": 243.14,
+      "end": 260.78,
+      "style": "corrmatrix",
+      "content": {
+        "labels": [
+          "Trend",
+          "MeanRev",
+          "Breakout",
+          "Carry"
+        ],
+        "values": [
+          [
+            1.0,
+            -0.08,
+            -0.05,
+            -0.11
+          ],
+          [
+            -0.08,
+            1.0,
+            -0.09,
+            -0.06
+          ],
+          [
+            -0.05,
+            -0.09,
+            1.0,
+            -0.07
+          ],
+          [
+            -0.11,
+            -0.06,
+            -0.07,
+            1.0
+          ]
+        ],
+        "heading": "Every pair looks beautifully uncorrelated…",
+        "caption": "…so it reads as diversified. But each leg has a small long tilt."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 14,
+      "start": 260.78,
+      "end": 272.9,
+      "style": "dial",
+      "content": {
+        "value": "0.7",
+        "sweep": 0.7,
+        "label": "portfolio beta to the market",
+        "caption": "Low pairwise correlation, high beta — still a leveraged long."
+      },
+      "sfx": "thump"
+    },
+    {
+      "id": 15,
+      "start": 272.9,
+      "end": 298.9,
+      "style": "compare",
+      "content": {
+        "heading": "Beta of the whole portfolio vs the market",
+        "cells": [
+          {
+            "label": "Under 0.3",
+            "value": "Market-neutral-ish",
+            "tone": "good"
+          },
+          {
+            "label": "Over 0.6",
+            "value": "Just long the market",
+            "tone": "bad"
+          }
+        ],
+        "footnote": "A 30-minute check: combined daily return vs the market's. Never skip it."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 16,
+      "start": 298.9,
+      "end": 300.94,
+      "style": "highlight",
+      "content": {
+        "before": "Measure the beta.",
+        "highlight": "Don't assume it."
+      }
+    },
+    {
+      "id": 17,
+      "start": 300.94,
+      "end": 305.7,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bug 04",
+        "ghost": "04",
+        "title": "Stacked costs.",
+        "subtitle": "Five legs. Every trade pays."
+      }
+    },
+    {
+      "id": 18,
+      "start": 305.7,
+      "end": 328.01,
+      "style": "compare",
+      "content": {
+        "heading": "Five legs, every trade pays — the friction stacks",
+        "cells": [
+          {
+            "label": "Before costs",
+            "value": "Sharpe 2.1",
+            "tone": "good"
+          },
+          {
+            "label": "After stacked costs",
+            "value": "lower",
+            "tone": "bad"
+          }
+        ],
+        "footnote": "And they all want to trade at once, in the panic, when spreads are widest."
+      }
+    },
+    {
+      "id": 19,
+      "start": 328.01,
+      "end": 336.69,
+      "style": "title",
+      "content": {
+        "eyebrow": "The honest number",
+        "title": "The most honest number in the course.",
+        "subtitle": "The gap IS this video."
+      }
+    },
+    {
+      "id": 20,
+      "start": 336.69,
+      "end": 352.81,
+      "style": "compare",
+      "content": {
+        "heading": "In-sample headline vs realistic expectation",
+        "cells": [
+          {
+            "label": "In-sample Sharpe",
+            "value": "2.1",
+            "tone": "bad"
+          },
+          {
+            "label": "Realistic",
+            "value": "1.3–1.7",
+            "tone": "good"
+          }
+        ],
+        "footnote": "Still a very good portfolio — just not the headline."
+      },
+      "sfx": "thud"
+    },
+    {
+      "id": 21,
+      "start": 352.81,
+      "end": 359.23,
+      "style": "highlight",
+      "content": {
+        "before": "The headline is real — a measurement of one slice of history.",
+        "highlight": "It's just not a promise about the future."
+      }
+    },
+    {
+      "id": 22,
+      "start": 359.23,
+      "end": 365.47,
+      "style": "title",
+      "content": {
+        "eyebrow": "The discipline",
+        "title": "Find every reason it might be lying.",
+        "subtitle": "Before the market finds them for you."
+      }
+    },
+    {
+      "id": 23,
+      "start": 365.47,
+      "end": 387.4,
+      "style": "checklist",
+      "content": {
+        "heading": "Before you trust it",
+        "items": [
+          {
+            "text": "Stress-test under higher costs",
+            "at": 367.73
+          },
+          {
+            "text": "Measure beta to the market",
+            "at": 371.08
+          },
+          {
+            "text": "Run across many different bad markets",
+            "at": 373.46
+          },
+          {
+            "text": "Paper-trade → small pilot → scale",
+            "at": 379.36
+          }
+        ]
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 24,
+      "start": 387.4,
+      "end": 412.74,
+      "style": "highlight",
+      "content": {
+        "before": "You're not a trader hunting for the one perfect strategy.",
+        "highlight": "You're a fund manager."
+      }
+    },
+    {
+      "id": 25,
+      "start": 412.74,
+      "end": 441.67,
+      "style": "title",
+      "content": {
+        "eyebrow": "The whole game",
+        "title": "There is no perfect strategy.",
+        "subtitle": "The portfolio IS the strategy."
+      },
+      "sfx": "swooshlong"
+    }
+  ]
+}

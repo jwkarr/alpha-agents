@@ -1,0 +1,287 @@
+{
+  "title": "Correlation Is the Whole Game (synced)",
+  "audio": "narration.m4a",
+  "aspectRatio": "9:16",
+  "theme": "midnight",
+  "slides": [
+    {
+      "id": 1,
+      "start": 0.03,
+      "end": 16.75,
+      "style": "title",
+      "content": {
+        "eyebrow": "Strategy Basics → Portfolio",
+        "title": "You can build one honest strategy.",
+        "subtitle": "Now for the part that actually moves the needle."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 2,
+      "start": 16.75,
+      "end": 19.47,
+      "style": "title",
+      "content": {
+        "eyebrow": "Portfolio · the real edge",
+        "title": "Correlation is the whole game.",
+        "subtitle": "The edge isn't the strategy. It's the portfolio."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 3,
+      "start": 19.47,
+      "end": 29.99,
+      "style": "highlight",
+      "content": {
+        "before": "Ten years to actually believe it:",
+        "highlight": "The edge isn't the strategy. It's the portfolio."
+      }
+    },
+    {
+      "id": 4,
+      "start": 29.99,
+      "end": 41.57,
+      "style": "highlight",
+      "content": {
+        "before": "The magic isn't in any single strategy.",
+        "highlight": "The magic is the relationship between them — correlation."
+      }
+    },
+    {
+      "id": 5,
+      "start": 41.57,
+      "end": 73.27,
+      "style": "corrpair",
+      "content": {
+        "mode": "lockstep",
+        "heading": "Make money the same way → lose the same way",
+        "labelA": "Strategy A",
+        "labelB": "Strategy B",
+        "caption": "same good days, same bad days — one bet in three costumes."
+      }
+    },
+    {
+      "id": 6,
+      "start": 73.27,
+      "end": 91.26,
+      "style": "corrpair",
+      "content": {
+        "mode": "opposite",
+        "heading": "−1: perfect opposites",
+        "labelA": "Strategy A",
+        "labelB": "Strategy B",
+        "caption": "when one zigs, the other zags."
+      }
+    },
+    {
+      "id": 7,
+      "start": 91.26,
+      "end": 96.2,
+      "style": "corrpair",
+      "content": {
+        "mode": "unrelated",
+        "heading": "0: unrelated",
+        "labelA": "Strategy A",
+        "labelB": "Strategy B",
+        "caption": "one tells you nothing about the other — the −1 to +1 scale."
+      }
+    },
+    {
+      "id": 8,
+      "start": 96.2,
+      "end": 108.81,
+      "style": "highlight",
+      "content": {
+        "before": "What you want:",
+        "highlight": "each profitable, but correlations near zero."
+      }
+    },
+    {
+      "id": 9,
+      "start": 108.81,
+      "end": 127.17,
+      "style": "portfolio",
+      "content": {
+        "caption": "uncorrelated streams → average return, below-average drawdown."
+      },
+      "sfx": "swoosh"
+    },
+    {
+      "id": 10,
+      "start": 127.17,
+      "end": 173.98,
+      "style": "compare",
+      "content": {
+        "heading": "Same pieces, combined",
+        "cells": [
+          {
+            "label": "Single best (mean reversion)",
+            "value": "Sharpe 1.45 · DD 19%",
+            "tone": "bad"
+          },
+          {
+            "label": "5 uncorrelated streams",
+            "value": "Sharpe 2.14 · DD 9%",
+            "tone": "good"
+          }
+        ],
+        "footnote": "Same pieces. Half the drawdown."
+      }
+    },
+    {
+      "id": 11,
+      "start": 173.98,
+      "end": 191.48,
+      "style": "highlight",
+      "content": {
+        "before": "We didn't find a better strategy. The pieces were the same.",
+        "highlight": "Same return profile, half the pain."
+      }
+    },
+    {
+      "id": 12,
+      "start": 191.48,
+      "end": 204.42,
+      "style": "highlight",
+      "content": {
+        "before": "The number that matters isn't from calm markets.",
+        "highlight": "The correlation that matters is during the crash."
+      }
+    },
+    {
+      "id": 13,
+      "start": 204.42,
+      "end": 227.64,
+      "style": "corrmatrix",
+      "content": {
+        "crisis": true,
+        "labels": [
+          "Equity MR",
+          "Crypto short",
+          "Overnight",
+          "Gold trend",
+          "Crypto trend"
+        ],
+        "heading": "In a panic, everything long the market crashes together",
+        "caption": "calm-market correlations snap to +1 in a panic."
+      }
+    },
+    {
+      "id": 14,
+      "start": 227.64,
+      "end": 251.3,
+      "style": "corrpair",
+      "content": {
+        "mode": "opposite",
+        "value": "−0.7",
+        "labelA": "Leveraged tech",
+        "labelB": "Gold",
+        "heading": "A diversifier that earns during the crash",
+        "caption": "gold rose in 9 of the 10 worst tech drawdowns."
+      }
+    },
+    {
+      "id": 15,
+      "start": 251.3,
+      "end": 280.93,
+      "style": "equity",
+      "content": {
+        "curve": "benefit.json",
+        "series": "byPick",
+        "label": "Sharpe vs # of strategies",
+        "caption": "the benefit bends at ~7–8 strategies."
+      }
+    },
+    {
+      "id": 16,
+      "start": 280.93,
+      "end": 321.19,
+      "style": "corrmatrix",
+      "content": {
+        "crisis": false,
+        "labels": [
+          "Equity MR",
+          "Crypto short",
+          "Overnight",
+          "Gold trend",
+          "Crypto trend"
+        ],
+        "heading": "Build a correlation matrix",
+        "caption": "build a correlation matrix; then check the worst stretches."
+      }
+    },
+    {
+      "id": 17,
+      "start": 321.19,
+      "end": 342.97,
+      "style": "agentlog",
+      "content": {
+        "title": "correlation-matrix agent",
+        "lines": [
+          {
+            "kind": "meta",
+            "text": "task: measure how 5 return streams fit together"
+          },
+          {
+            "kind": "think",
+            "text": "line up daily returns side by side..."
+          },
+          {
+            "kind": "tool",
+            "text": "load_returns(equity_mr, crypto_short, overnight, gold_trend, crypto_trend)"
+          },
+          {
+            "kind": "tool",
+            "text": "compute_correlation_matrix(method='pearson')"
+          },
+          {
+            "kind": "result",
+            "text": "5×5 matrix computed · 10 pairs"
+          },
+          {
+            "kind": "think",
+            "text": "now flag pairs that move together..."
+          },
+          {
+            "kind": "tool",
+            "text": "stress_test(worst_drawdown_windows)"
+          },
+          {
+            "kind": "result",
+            "text": "flag: equity_mr ↔ crypto_trend snap to +0.9 in crashes"
+          },
+          {
+            "kind": "pick",
+            "text": "gold_trend = true diversifier (earns during tech drawdowns)"
+          }
+        ],
+        "caption": "line up the streams, compute the full matrix, flag the fakes — in minutes."
+      }
+    },
+    {
+      "id": 18,
+      "start": 342.97,
+      "end": 346.05,
+      "style": "title",
+      "content": {
+        "eyebrow": "The shift",
+        "title": "Think like a fund manager, not a trader.",
+        "subtitle": "Collect uncorrelated return streams. Measure how they fit."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 19,
+      "start": 346.05,
+      "end": 370.29,
+      "style": "title",
+      "content": {
+        "eyebrow": "Next",
+        "ghost": "?",
+        "title": "The correlation trap.",
+        "subtitle": "They were almost all the same trade — they just didn't look like it."
+      }
+    }
+  ]
+}

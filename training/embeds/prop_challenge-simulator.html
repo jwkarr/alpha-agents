@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Challenge Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Fira+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#05080c;--panel:#0d1219;--panel2:#131a24;--line:#1d2733;--line2:#2b3746;
+    --ink:#e9eff7;--ink2:#aab6c6;--mut:#728296;--mut2:#55637a;
+    --acc:#45c8c8;--pass:#7dcea0;--blow:#e06c75;--warn:#d0a256;
+    --mono:'Fira Code',ui-monospace,Menlo,monospace;--sans:'Fira Sans',system-ui,sans-serif;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--sans);
+    padding:0 0 80px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 22px}
+  .top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#080c11,#05080c);
+    position:sticky;top:0;z-index:30;backdrop-filter:blur(8px)}
+  .mast{display:flex;align-items:baseline;gap:14px;padding:18px 0 12px;flex-wrap:wrap}
+  h1{font:700 20px/1 var(--mono);margin:0;letter-spacing:-.02em}
+  .mast em{font-style:normal;color:var(--mut);font-size:13px}
+  .readout{display:flex;border-top:1px solid var(--line);overflow-x:auto}
+  .ro{flex:1;min-width:150px;padding:10px 14px;border-right:1px solid var(--line)}
+  .ro:last-child{border-right:0}
+  .ro .k{font:500 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);margin:0}
+  .ro .val{font:700 15px/1.3 var(--mono);margin:5px 0 0;color:var(--ink)}
+  .ro.hi .val{color:var(--acc);text-shadow:0 0 14px rgba(69,200,200,.3)}
+
+  .layout{display:grid;grid-template-columns:312px 1fr;gap:24px;margin-top:24px;align-items:start}
+  @media(max-width:1020px){.layout{grid-template-columns:1fr}}
+  .side{position:sticky;top:132px;max-height:calc(100vh - 152px);overflow-y:auto;padding-right:4px}
+  @media(max-width:1020px){.side{position:static;max-height:none}}
+  .side::-webkit-scrollbar{width:7px}
+  .side::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+
+  .grp{font:700 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+    margin:0 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  .grp.up{color:var(--pass)} .grp.dn{color:var(--warn);margin-top:22px}
+  .grp.firm{color:var(--acc);margin-top:26px}
+  .fld{margin-bottom:15px}
+  .fld label{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;color:var(--ink2);margin-bottom:6px}
+  .fld .v{font:700 13.5px var(--mono);color:var(--acc)}
+  input[type=range]{width:100%;accent-color:var(--acc);height:20px;cursor:pointer}
+  input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  select{width:100%;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);
+    border-radius:7px;padding:10px 11px;font:400 13.5px var(--sans);cursor:pointer}
+  .seg{display:flex;gap:7px}
+  .seg button{flex:1;background:var(--panel2);border:1px solid var(--line2);color:var(--mut);
+    padding:9px 6px;border-radius:7px;cursor:pointer;font:500 12px var(--mono);transition:.18s}
+  .seg button.on{border-color:var(--acc);color:var(--ink);background:#16222c}
+  .hint{color:var(--mut2);font-size:12px;margin:8px 0 0;line-height:1.5}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px}
+  .card .k{font:500 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);margin:0 0 6px}
+  .card .big{font:700 23px/1.1 var(--mono);margin:0}
+  .card .sm{font:400 11.5px var(--mono);color:var(--mut2);margin:5px 0 0}
+  .block{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
+  .blabel{font:500 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 4px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .btn{background:var(--acc);color:#04141a;border:0;border-radius:8px;padding:8px 15px;
+    font:700 13px var(--sans);cursor:pointer;transition:filter .18s}
+  .btn:hover{filter:brightness(1.1)}
+  .btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  table{width:100%;border-collapse:collapse;font:400 13px var(--mono);margin-top:10px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--mut2);font:500 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  tr.best td{background:rgba(69,200,200,.08);color:var(--ink)}
+  svg{display:block;width:100%;height:auto;margin-top:10px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font:400 12px var(--mono);color:var(--mut);margin-top:6px}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+  .foot{color:var(--mut2);font-size:12px;margin-top:26px;line-height:1.6;max-width:72ch}
+  /* Same controls, three stages. During the walkthrough the sidebar becomes the
+     whole page and the results are hidden; once you have been through once it
+     collapses to a rail and everything is live. No duplicated inputs. */
+  body.wiz .layout{grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto}
+  body.wiz .side{position:static;max-height:none}
+  body.wiz main{display:none}
+  body.wiz .readout{display:none}
+  .wizbox{display:none}
+  body.wiz .wizbox{display:block;margin-top:22px}
+  body.s1 .g-firm{display:none}
+  .verdict{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:20px;
+    position:relative;overflow:hidden}
+  .verdict::before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:var(--acc)}
+  .verdict .k{font:500 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+  .verdict .big{font:700 27px/1.1 var(--mono);margin:0;letter-spacing:-.02em;text-shadow:0 0 24px rgba(69,200,200,.2)}
+  .verdict .sm{color:var(--ink2);font-size:14px;margin:10px 0 0;line-height:1.6}
+  .btn.big{padding:12px 22px;font-size:14px;margin-top:16px}
+  .btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--mut)}
+  .steps{display:flex;gap:8px;margin-bottom:18px}
+  .dot{flex:1;height:3px;border-radius:2px;background:var(--line2)}
+  .dot.on{background:var(--acc);box-shadow:0 0 10px rgba(69,200,200,.5)}
+  .restart{background:none;border:0;color:var(--mut2);font:400 12px var(--sans);
+    cursor:pointer;padding:0;text-decoration:underline}
+  .restart:hover{color:var(--acc)}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ── embedded in the course portal ───────────────────────────────────────
+     The portal sizes this iframe to its full content height, so the page has
+     no scrollport of its own. Anything that relied on one (a sticky bar, a
+     sidebar with its own overflow) has to be switched off, or it pins to the
+     iframe box and reintroduces the inner scrollbar we just removed. */
+  .top{position:static;backdrop-filter:none}
+  .side{position:static;max-height:none;overflow-y:visible;padding-right:0}
+  html,body{height:auto;overflow:visible}
+  /* embed trailing space: 80px of empty page under the last panel reads as a
+     black band when the frame is sized to content. */
+  body{padding-bottom:28px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="mast"><h1>challenge-simulator</h1><em>move a dial, watch everything move</em>
+    <button class="restart" id="restart" style="margin-left:auto">walk me through it again</button></div>
+  <div class="readout">
+    <div class="ro"><p class="k">Strategy</p><p class="val" id="rv1">&mdash;</p></div>
+    <div class="ro"><p class="k">Firm</p><p class="val" id="rv2">&mdash;</p></div>
+    <div class="ro hi"><p class="k">Cheapest route</p><p class="val" id="rv3">&mdash;</p></div>
+    <div class="ro hi"><p class="k">Odds of keeping it</p><p class="val" id="rv4">&mdash;</p></div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="layout">
+
+  <aside class="side">
+    <div class="steps wizbox" style="display:none"><span class="dot on" id="d1"></span><span class="dot" id="d2"></span></div>
+    <p class="grp up">Strategy &mdash; higher is better &uarr;</p>
+    <div class="fld"><label for="avgR">Average R per trade <span class="v" id="vavgR"></span></label>
+      <input type="range" id="avgR" min="0.05" max="0.8" step="0.01" value="0.3"></div>
+    <div class="fld"><label for="freq">Trades per week <span class="v" id="vfreq"></span></label>
+      <input type="range" id="freq" min="1" max="20" step="1" value="5"></div>
+
+    <p class="grp dn">Strategy &mdash; lower is better &darr;</p>
+    <div class="fld"><label for="vol">Trade-to-trade variation <span class="v" id="vvol"></span></label>
+      <input type="range" id="vol" min="0.5" max="3" step="0.05" value="1.4"></div>
+    <div class="fld"><label for="stop">Stop size, $ per contract <span class="v" id="vstop"></span></label>
+      <input type="range" id="stop" min="50" max="500" step="10" value="200"></div>
+
+    <p class="grp firm">The firm</p>
+    <div class="fld"><label for="preset">Preset</label>
+      <select id="preset">
+        <option value="apex-eod">Apex 50K &mdash; EOD, 30-day clock</option>
+        <option value="apex-intra">Apex 50K &mdash; intraday, 30-day clock</option>
+        <option value="tradeify">Tradeify Growth 50K &mdash; EOD, no clock</option>
+        <option value="topstep">Topstep 50K &mdash; EOD, no clock</option>
+        <option value="custom">Custom</option>
+      </select></div>
+    <div class="fld"><label>Drawdown type</label><div class="seg" id="ddSeg">
+      <button data-i="0" class="on">EOD</button><button data-i="1">Intraday</button></div></div>
+    <div class="fld"><label>Deadline</label><div class="seg" id="clockSeg">
+      <button data-v="0">No clock</button><button data-v="30" class="on">30 days</button></div></div>
+    <div class="fld"><label for="cost">Cost per evaluation <span class="v" id="vcost"></span></label>
+      <input type="range" id="cost" min="25" max="400" step="5" value="147"></div>
+    <div class="fld"><label for="reset">Reset after a fail <span class="v" id="vreset"></span></label>
+      <input type="range" id="reset" min="0" max="400" step="5" value="147"></div>
+    <div class="fld"><label for="tgt">Profit target <span class="v" id="vtgt"></span></label>
+      <input type="range" id="tgt" min="1500" max="6000" step="100" value="3000"></div>
+    <div class="fld"><label for="dd">Trailing drawdown <span class="v" id="vdd"></span></label>
+      <input type="range" id="dd" min="1000" max="4000" step="100" value="2000"></div>
+    <div class="fld"><label for="lock">Floor locks once you profit <span class="v" id="vlock"></span></label>
+      <input type="range" id="lock" min="1500" max="4000" step="100" value="2100"></div>
+    <div class="fld"><label for="par">Evaluations bought at once <span class="v" id="vpar"></span></label>
+      <input type="range" id="par" min="1" max="6" step="1" value="1"></div>
+    <p class="hint" id="a2s"></p>
+
+    <div class="wizbox">
+      <div class="verdict"><p class="k" id="wk"></p>
+        <p class="big" id="wbig" style="color:var(--acc)"></p><p class="sm" id="wsm"></p></div>
+      <button class="btn big" id="wnext"></button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="cards">
+      <div class="card"><p class="k">Cheapest route</p><p class="big" id="c1" style="color:var(--acc)"></p><p class="sm" id="c1s"></p></div>
+      <div class="card"><p class="k">Fastest route</p><p class="big" id="c2" style="color:var(--warn)"></p><p class="sm" id="c2s"></p></div>
+      <div class="card"><p class="k">Phase 2, slow</p><p class="big" id="c3" style="color:var(--pass)"></p><p class="sm" id="c3s"></p></div>
+      <div class="card"><p class="k">Phase 2, fast</p><p class="big" id="c4" style="color:var(--blow)"></p><p class="sm" id="c4s"></p></div>
+    </div>
+
+    <div class="block">
+      <p class="blabel">Cost against time</p>
+      <p class="hint" style="margin:0">Every dot is one contract size. Across is calendar days until you
+        are funded, counting failed attempts. Up is what they cost in total. Bottom-left wins.</p>
+      <svg id="fr" viewBox="0 0 900 360" role="img" aria-label="Cost against time by contract size"></svg>
+      <div class="legend"><span><i style="background:#45c8c8"></i>cheapest</span>
+        <span><i style="background:#d0a256"></i>fastest</span>
+        <span><i style="background:#728296"></i>other sizes</span>
+        <span><i style="background:#e06c75"></i>off the chart</span></div>
+    </div>
+
+    <div class="block">
+      <div class="row"><p class="blabel" style="margin:0">One possible attempt</p>
+        <button class="btn" id="replay">Play it forward</button></div>
+      <svg id="eq" viewBox="0 0 900 300" role="img" aria-label="A single simulated attempt"></svg>
+      <p class="hint" id="eqNote"></p>
+    </div>
+
+    <div class="two">
+      <div class="block"><p class="blabel">Phase 1 &mdash; passing it</p>
+        <table id="t1"><thead><tr><th>Size</th><th>Pass</th><th>Any</th><th>Days</th>
+          <th>Tries</th><th>Spend</th><th>Total</th></tr></thead><tbody></tbody></table>
+        <p class="hint" id="p1note"></p></div>
+      <div class="block"><p class="blabel">Phase 2 &mdash; keeping it</p>
+        <table id="t2"><thead><tr><th>Size</th><th>Reaches lock</th><th>Days</th>
+          <th>Blow-up</th></tr></thead><tbody></tbody></table>
+        <p class="hint" id="a4s"></p></div>
+    </div>
+
+    <p class="foot">Simulated results with inherent limitations, prepared with the benefit of hindsight.
+      This reports what a simulation produced from the numbers you entered. It is not a recommendation
+      about what to trade, and what you put on is your decision. Firm rules change &mdash; verify
+      against the firm&rsquo;s own help centre before acting.</p>
+  </main>
+</div></div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+const money=v=>'$'+Math.round(v).toLocaleString();
+const pct=v=>(v*100).toFixed(0)+'%';
+
+// Seeded RNG. Without it every slider move re-rolls all 2,500 runs, so every number
+// jitters and a dial appears to affect things it cannot touch. Same inputs must always
+// give the same answer, or you cannot tell a real change from noise.
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;
+  let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;
+  return((t^t>>>14)>>>0)/4294967296;};}
+let RND=mulberry32(1);
+const seedFor=(...xs)=>{let h=2166136261;for(const x of xs){const s=String(x);
+  for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}}return h>>>0;};
+
+// `intraday: true` means the trailing floor follows your highest UNREALISED equity,
+// so a spike you give back moves the floor permanently. EOD reads only the close.
+// Same firm, same size, materially different game — which is why Apex sells both.
+const PRESETS={
+  'apex-eod':{cost:147,reset:147,tgt:3000,dd:2000,clock:30,lock:2100,intraday:false,
+    note:'Apex EOD: the floor is recalculated once at the close, so intraday spikes you give back are ignored. Still a 30-day clock, still no resets.'},
+  'apex-intra':{cost:147,reset:147,tgt:3000,dd:2000,clock:30,lock:2100,intraday:true,
+    note:'Apex Intraday: the floor follows unrealised equity, so a trade that spikes and comes back has already moved it against you. 30-day clock, no resets.'},
+  tradeify:{cost:145,reset:95,tgt:3000,dd:2000,clock:0,lock:2100,intraday:false,
+    note:'No clock at all, EOD trailing, and a fail resets for $95 rather than a fresh $145.'},
+  topstep:{cost:49,reset:49,tgt:3000,dd:2000,clock:0,lock:2000,intraday:false,
+    note:'No clock. EOD trailing monitored in real time. A reset costs the same as the monthly fee.'},
+};
+let clock=30, intraday=false, step=1;
+
+function runOne(o){
+  const {avgR,vol,dollarR,target,dd,maxTrades,lockAt}=o;
+  let bal=0,peak=0,floor=-dd,locked=false,t=0;
+  while(t<maxTrades){t++;
+    const u=RND()||1e-9,v=RND();
+    bal+=(avgR+Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)*vol)*dollarR;
+    // Intraday: the floor also sees the best point INSIDE the trade, not just the close.
+    const seen = o.intraday ? bal + Math.abs(RND())*0.6*vol*dollarR : bal;
+    if(seen>peak){peak=seen;if(!locked)floor=Math.max(floor,peak-dd);}
+    if(!locked&&lockAt!=null&&peak>=lockAt){locked=true;floor=100;}
+    if(bal<=floor)return{blew:true,trades:t};
+    if(target!=null&&bal>=target)return{passed:true,trades:t};}
+  return{timedOut:true,trades:t};
+}
+function sim(c,phase){
+  const avgR=+$('avgR').value,vol=+$('vol').value,stop=+$('stop').value,freq=+$('freq').value;
+  const tgt=+$('tgt').value,dd=+$('dd').value,lock=+$('lock').value;
+  const dollarR=stop*c, maxTrades=clock?Math.max(2,Math.round(freq/7*clock)):2000;
+  RND=mulberry32(seedFor(avgR,vol,stop,freq,tgt,dd,lock,clock,intraday,c,phase));
+  let pass=0,blow=0,days=[];
+  for(let i=0;i<2500;i++){
+    const r=phase==='eval'?runOne({avgR,vol,dollarR,target:tgt,dd,maxTrades,lockAt:null,intraday})
+                          :runOne({avgR,vol,dollarR,target:lock,dd,maxTrades:2000,lockAt:lock,intraday});
+    if(r.passed){pass++;days.push(r.trades/freq*7);} if(r.blew)blow++;}
+  days.sort((a,b)=>a-b);
+  return{p:pass/2500,blow:blow/2500,med:days.length?days[days.length>>1]:null};
+}
+
+const LAD=(v,l)=>l.find(x=>x>=v)??l[l.length-1];
+const COST=[250,500,1000,2000,4000,8000,16000,40000],DAYS=[14,30,60,120,240,480,1000,2000];
+function drawFrontier(rows,cheap,fast){
+  const W=860,H=360,PL=92,PR=40,PT=30,PB=72;
+  const live=rows.filter(r=>isFinite(r.spend)&&r.daysExp!=null&&isFinite(r.daysExp));
+  if(!live.length){$('fr').innerHTML=`<text x="${W/2}" y="${H/2}" font-size="16" fill="#69788e" text-anchor="middle">No contract size passes here</text>`;return;}
+  // Frame the useful cluster, not the worst point. One size that almost never passes
+  // costs many times the best and would squash every real option into the corner.
+  const bc=Math.min(...live.map(r=>r.spend)),bd=Math.min(...live.map(r=>r.daysExp));
+  const yMax=LAD(Math.min(Math.max(...live.map(r=>r.spend)),bc*5),COST);
+  const xMax=LAD(Math.min(Math.max(...live.map(r=>r.daysExp)),bd*5),DAYS);
+  const cl=(v,m)=>Math.min(v,m);
+  const X=v=>PL+(W-PL-PR)*(cl(v,xMax)/xMax),Y=v=>PT+(H-PT-PB)*(1-cl(v,yMax)/yMax);
+  const g=[0,.25,.5,.75,1].map(f=>{const v=yMax*f;
+    return `<line x1="${PL}" x2="${W-PR}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1e2530"/>
+    <text x="${PL-12}" y="${Y(v)+4}" font-size="12" fill="#69788e" text-anchor="end">${money(v)}</text>`;}).join('')
+   +[0,.25,.5,.75,1].map(f=>{const v=xMax*f;
+    return `<line x1="${X(v)}" x2="${X(v)}" y1="${PT}" y2="${H-PB}" stroke="#1e2530"/>
+    <text x="${X(v)}" y="${H-50}" font-size="12" fill="#69788e" text-anchor="middle">${Math.round(v)}d</text>`;}).join('');
+  const line=live.slice().sort((a,b)=>a.daysExp-b.daysExp)
+    .map((r,i)=>`${i?'L':'M'}${X(r.daysExp).toFixed(1)},${Y(r.spend).toFixed(1)}`).join(' ');
+  const placed=[];
+  const dots=rows.map(r=>{
+    if(!isFinite(r.spend)||r.daysExp==null||!isFinite(r.daysExp))return'';
+    const off=r.spend>yMax||r.daysExp>xMax,cx=X(r.daysExp),cy=Y(r.spend);
+    const isC=cheap&&r.c===cheap.c,isF=fast&&r.c===fast.c;
+    const col=off?'#e06c75':isC?'#45c8c8':isF?'#d0a256':'#8593a8',rad=isC||isF?10:6.5;
+    let ly=cy-rad-9;
+    while(placed.some(q=>Math.abs(q.x-cx)<84&&Math.abs(q.y-ly)<17))ly-=17;
+    placed.push({x:cx,y:ly});
+    const tag=off?'off the chart':isC&&isF?'cheapest + fastest':isC?'cheapest':isF?'fastest':'';
+    return `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${col}" ${off?'opacity=".6"':''}/>
+      ${off?`<path d="M${cx+rad+3},${cy} l9,-5 v10 z" fill="#e06c75"/>`:''}
+      <text x="${cx}" y="${ly}" font-size="13" font-weight="700" fill="${col}" text-anchor="middle">${r.c} contract${r.c>1?'s':''}</text>
+      ${tag?`<text x="${cx}" y="${ly+14}" font-size="10.5" fill="${col}" text-anchor="middle">${tag}</text>`:''}`;}).join('');
+  $('fr').innerHTML=`${g}<path d="${line}" fill="none" stroke="#2f3a4a" stroke-width="2"/>${dots}
+    <text x="${(PL+W-PR)/2}" y="${H-20}" font-size="12.5" fill="#c4cdda" text-anchor="middle" font-weight="600">CALENDAR DAYS until funded →</text>
+    <text x="24" y="${(PT+H-PB)/2}" font-size="12.5" fill="#c4cdda" text-anchor="middle" font-weight="600"
+      transform="rotate(-90 24 ${(PT+H-PB)/2})">TOTAL COST →</text>`;
+}
+
+// A single attempt, drawn trade by trade, at the cheapest contract size. The tables
+// say what happens on average; this says what one run actually looks like — which is
+// the thing that makes a pass rate mean something.
+let eqSeed=1;
+function drawEquity(contracts){
+  const avgR=+$('avgR').value,vol=+$('vol').value,stop=+$('stop').value,freq=+$('freq').value;
+  const tgt=+$('tgt').value,dd=+$('dd').value;
+  const dollarR=stop*contracts, maxT=clock?Math.max(2,Math.round(freq/7*clock)):400;
+  RND=mulberry32(eqSeed);
+  let bal=0,peak=0,floor=-dd,out='ran out of time';
+  const bals=[0],floors=[-dd];
+  for(let t=0;t<maxT;t++){
+    const u=RND()||1e-9,v=RND();
+    bal+=(avgR+Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)*vol)*dollarR;
+    const seen=intraday?bal+Math.abs(RND())*0.6*vol*dollarR:bal;
+    if(seen>peak){peak=seen;floor=Math.max(floor,peak-dd);}
+    bals.push(bal);floors.push(floor);
+    if(bal<=floor){out='blew up';break;}
+    if(bal>=tgt){out='passed';break;}
+  }
+  const W=860,H=300,PL=86,PR=118,PT=26,PB=40;
+  const all=[...bals,...floors,tgt,0],lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.12||1;
+  const yMin=lo-pad,yMax=hi+pad;
+  const X=i=>PL+(W-PL-PR)*i/Math.max(1,bals.length-1);
+  const Y=v=>PT+(H-PT-PB)*(1-(v-yMin)/(yMax-yMin));
+  const pth=a=>a.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  const col=out==='passed'?'#7dcea0':out==='blew up'?'#e06c75':'#d0a256';
+  $('eq').innerHTML=`
+    <line x1="${PL}" x2="${W-PR}" y1="${Y(tgt)}" y2="${Y(tgt)}" stroke="#7dcea0" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="${W-PR+8}" y="${Y(tgt)+4}" font-size="12" fill="#7dcea0">TARGET ${money(tgt)}</text>
+    <line x1="${PL}" x2="${W-PR}" y1="${Y(0)}" y2="${Y(0)}" stroke="#4a5261" stroke-width="1" stroke-dasharray="2 4"/>
+    <text x="${W-PR+8}" y="${Y(0)+4}" font-size="11" fill="#69788e">started here</text>
+    <path d="${pth(floors)}" fill="none" stroke="#e06c75" stroke-width="2" opacity=".55"/>
+    <text x="${W-PR+8}" y="${Y(floors.at(-1))+4}" font-size="11" fill="#e06c75aa">the floor</text>
+    <path d="${pth(bals)}" fill="none" stroke="#45c8c8" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="${X(bals.length-1)}" cy="${Y(bals.at(-1))}" r="5" fill="${col}"/>
+    <text x="${W-PR+8}" y="${Y(bals.at(-1))-8}" font-size="13" font-weight="700" fill="${col}">${out.toUpperCase()}</text>
+    <text x="${PL}" y="${H-12}" font-size="12" fill="#69788e">${bals.length-1} trades · ${Math.round((bals.length-1)/freq*7)} days · ${money(50000+bals.at(-1))}</text>`;
+  $('eqNote').textContent=`At ${contracts} contract${contracts>1?'s':''}. Press play for a different one —
+    same strategy, same rules, different luck. That spread is what the pass rate above is measuring.`;
+}
+
+function render(){
+  ['avgR','vol','stop','freq','cost','reset','tgt','dd','lock','par'].forEach(id=>{
+    const v=+$(id).value,o=$('v'+id);if(!o)return;
+    o.textContent=(id==='avgR'||id==='vol')?v.toFixed(2)+'R':(id==='freq'||id==='par')?v:money(v);});
+  if(+$('reset').value>=+$('cost').value)$('vreset').textContent='none';
+
+  const avgR=+$('avgR').value,freq=+$('freq').value,vol=+$('vol').value,stop=+$('stop').value;
+  $('rv1').textContent=`${avgR.toFixed(2)}R · ${freq} trades/wk · ${money(stop)} stop`;
+    
+  const cost=+$('cost').value,reset=+$('reset').value,par=+$('par').value;
+  const pk=$('preset').value,pr=PRESETS[pk];
+  $('rv2').textContent=pk==='custom'?`Custom · ${money(cost)} · ${clock?clock+'-day clock':'no clock'}`
+    :$('preset').selectedOptions[0].textContent.split(' — ')[0];
+    $('a2s').textContent=(clock
+    ?`At ${freq} trades a week that is about ${Math.max(2,Math.round(freq/7*clock))} trades to make ${money(+$('tgt').value)}. The clock is what punishes small size. `
+    :`Nothing expires, so small size costs you time and nothing else. `)+(pr?pr.note:'');
+
+  const rows=[1,2,3,4,5].map(c=>{
+    const s=sim(c,'eval'),pAny=1-Math.pow(1-s.p,par),b=pAny>0?1/pAny:Infinity;
+    return{c,...s,pAny,spend:isFinite(b)?par*cost+(b-1)*par*reset:Infinity,
+      daysExp:s.med!=null&&pAny>0?s.med*b:null};});
+  const ok=rows.filter(r=>r.p>0.02);
+  const cheap=ok.length?ok.reduce((a,b)=>a.spend<b.spend?a:b):null;
+  const fast=ok.length?ok.reduce((a,b)=>(a.daysExp??1e9)<(b.daysExp??1e9)?a:b):null;
+
+  $('c1').textContent=cheap?money(cheap.spend):'—';
+  $('c1s').textContent=cheap?`${cheap.c}c · ${Math.round(cheap.daysExp)}d`:'nothing passes';
+  $('c2').textContent=fast&&fast.daysExp?Math.round(fast.daysExp)+'d':'—';
+  $('c2s').textContent=fast?`${fast.c}c · ${money(fast.spend)}`:'';
+  $('p1note').textContent=cheap
+    ?`About ${Math.round(cheap.daysExp)} calendar days and ${(1/cheap.pAny*par).toFixed(1)} evaluations, counting the ones you fail.`
+     +(fast&&fast.c!==cheap.c?` Pushing to ${fast.c} gets there in ${Math.round(fast.daysExp)} days for ${money(fast.spend-cheap.spend)} more.`:' It is also the fastest.')
+    :'No contract size clears the target on these settings. Raise the average R, lengthen the clock, or lower the target.';
+  $('rv3').textContent=cheap?`${cheap.c} contracts · ${money(cheap.spend)} · ${Math.round(cheap.daysExp)}d`:'Nothing passes';
+
+  $('t1').tBodies[0].innerHTML=rows.map(r=>`<tr class="${cheap&&r.c===cheap.c?'best':''}">
+    <td>${r.c}</td><td style="color:${r.p>.5?'#7dcea0':r.p>.2?'#d0a256':'#e06c75'}">${pct(r.p)}</td>
+    <td>${pct(r.pAny)}</td><td>${r.med!=null?Math.round(r.med)+'d':'—'}</td>
+    <td>${isFinite(r.spend)?(1/r.pAny*par).toFixed(1):'—'}</td>
+    <td>${isFinite(r.spend)?money(r.spend):'—'}</td>
+    <td>${r.daysExp!=null&&isFinite(r.daysExp)?Math.round(r.daysExp)+'d':'—'}</td></tr>`).join('');
+  $('a4s').textContent=clock
+    ?`The ${clock}-day clock caps each attempt at about ${Math.max(2,Math.round(freq/7*clock))} trades.`
+    :'No clock on the funded account at any firm surveyed, so nothing here is racing anything.';
+
+  drawFrontier(rows,cheap,fast);
+  drawEquity(cheap?cheap.c:1);
+  renderWizard();
+
+  const p2=[1,2,3,4,5].map(c=>({c,...sim(c,'lock')}));
+  const one=p2[0],three=p2[2];
+  $('c3').textContent=pct(one.p);$('c3s').textContent=`1 contract · ${one.med?Math.round(one.med)+'d':'—'}`;
+  $('c4').textContent=pct(three.p);$('c4s').textContent=`3 contracts · ${three.med?Math.round(three.med)+'d':'—'}`;
+  $('a4s').textContent=`Against ${pct(three.p)} at 3. Dropping to one contract is worth
+    ${Math.round((one.p-three.p)*100)} points here — the opposite of step 3, where pushing harder paid.
+    An evaluation is replaceable for ${money(reset)}. This account is not.`;
+  $('rv4').textContent=`${pct(one.p)} slow vs ${pct(three.p)} fast`;
+  $('t2').tBodies[0].innerHTML=p2.map(r=>`<tr><td>${r.c}</td>
+    <td style="color:${r.p>.6?'#7dcea0':r.p>.35?'#d0a256':'#e06c75'}">${pct(r.p)}</td>
+    <td>${r.med!=null?Math.round(r.med)+'d':'—'}</td>
+    <td style="color:#e06c75">${pct(r.blow)}</td></tr>`).join('');
+}
+
+// Progressive disclosure belongs to the SETUP, not the results. Steps 1 and 2 are
+// questions and open one at a time. Once they are answered, 3 and 4 open together
+// and stay open — hiding half the answer behind another click was the mistake.
+
+// ── stages ──────────────────────────────────────────────────────────────
+// Walk it once, then it gets out of the way. Stage is remembered, so a returning
+// visitor lands straight on the live model rather than being led by the hand again.
+const SEEN='fcm-walked';
+// Everyone lands on the working model with real defaults already dialled in.
+// The guided walkthrough hid the readout and the whole right-hand side until you
+// clicked through it, which reads as a broken page rather than an introduction.
+// It is still one click away on 'walk me through it again'.
+let stage = 3;
+
+function setStage(n){
+  stage=n;
+  document.body.classList.toggle('wiz', n<3);
+  document.body.classList.toggle('s1', n===1);
+  $('d1').classList.toggle('on', n>=1);
+  $('d2').classList.toggle('on', n>=2);
+  $('restart').style.display = n===3 ? '' : 'none';
+  if(n===3) localStorage.setItem(SEEN,'1');
+  window.scrollTo({top:0,behavior:'smooth'});
+  render();
+}
+function renderWizard(){
+  if(stage>=3) return;
+  const avgR=+$('avgR').value, freq=+$('freq').value, vol=+$('vol').value, stop=+$('stop').value;
+  if(stage===1){
+    $('wk').textContent='What this strategy is';
+    $('wbig').textContent=`${(avgR*freq).toFixed(1)}R per week`;
+    $('wsm').textContent=`About ${money(avgR*freq*stop)} a week per contract, before any prop firm rule
+      touches it. Variation of ${vol.toFixed(2)}R means a normal losing run goes about ${Math.round(vol*2.5)} trades deep.`;
+    $('wnext').textContent='Pick a firm →';
+  }else{
+    const pr=PRESETS[$('preset').value];
+    $('wk').textContent='What you are up against';
+    $('wbig').textContent=clock?`${clock} day clock`:'No deadline';
+    $('wsm').textContent=(clock
+      ?`At ${freq} trades a week that is about ${Math.max(2,Math.round(freq/7*clock))} trades to make ${money(+$('tgt').value)}. The clock is what punishes small size. `
+      :`Nothing expires, so small size costs you time and nothing else. `)+(pr?pr.note:'');
+    $('wnext').textContent='Show me everything →';
+  }
+}
+$('wnext').addEventListener('click',()=>setStage(stage+1));
+$('restart').addEventListener('click',()=>{localStorage.removeItem(SEEN);setStage(1);});
+
+$('replay').addEventListener('click',()=>{eqSeed=(eqSeed*1103515245+12345)>>>0;render();});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+document.querySelectorAll('input[type=range]').forEach(el=>el.addEventListener('input',render));
+$('preset').addEventListener('change',e=>{const p=PRESETS[e.target.value];if(!p)return;
+  $('cost').value=p.cost;$('reset').value=p.reset;$('tgt').value=p.tgt;
+  $('dd').value=p.dd;$('lock').value=p.lock;clock=p.clock;intraday=!!p.intraday;
+  [...$('ddSeg').children].forEach(b=>b.classList.toggle('on',(+b.dataset.i===1)===intraday));
+  [...$('clockSeg').children].forEach(b=>b.classList.toggle('on',+b.dataset.v===clock));render();});
+[...$('ddSeg').children].forEach(b=>b.addEventListener('click',()=>{
+  intraday=+b.dataset.i===1;[...$('ddSeg').children].forEach(x=>x.classList.toggle('on',x===b));
+  $('preset').value='custom';render();}));
+[...$('clockSeg').children].forEach(b=>b.addEventListener('click',()=>{
+  clock=+b.dataset.v;[...$('clockSeg').children].forEach(x=>x.classList.toggle('on',x===b));
+  $('preset').value='custom';render();}));
+render();
+
+setStage(stage);
+</script>
+</body>
+</html>

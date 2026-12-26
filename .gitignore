@@ -15,6 +15,16 @@ data/
 results/
 reports/
 
+# Video files (too large for git; keep locally)
+training/*.mp4
+training/loom-videos/
+training/webinars/
+
+# Temp scraping artifacts
+training/loom_audio_*.ts
+training/loom_combined.ts
+training/loom-ab9c1f59.*
+
 # OS
 .DS_Store
 Thumbs.db

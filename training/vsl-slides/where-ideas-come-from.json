@@ -1,0 +1,246 @@
+{
+  "title": "Where Ideas Come From (synced)",
+  "audio": "narration.m4a",
+  "aspectRatio": "9:16",
+  "theme": "midnight",
+  "slides": [
+    {
+      "id": 1,
+      "start": 3.05,
+      "end": 10.25,
+      "style": "title",
+      "content": {
+        "eyebrow": "Module \u00b7 Strategy ideas",
+        "title": "Where strategy ideas come from.",
+        "subtitle": "And how to find the good ones."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 2,
+      "start": 10.25,
+      "end": 21.81,
+      "style": "highlight",
+      "content": {
+        "before": "The mental shift:",
+        "highlight": "You don't invent strategies \u2014 you harvest them."
+      }
+    },
+    {
+      "id": 3,
+      "start": 21.81,
+      "end": 40.82,
+      "style": "highlight",
+      "content": {
+        "before": "The ideas are everywhere.",
+        "highlight": "The hard part isn't invention \u2014 it's knowing which ones survive a test."
+      }
+    },
+    {
+      "id": 4,
+      "start": 40.82,
+      "end": 42.46,
+      "style": "title",
+      "content": {
+        "eyebrow": "Where to look",
+        "title": "5 sources for ideas."
+      }
+    },
+    {
+      "id": 5,
+      "start": 42.46,
+      "end": 64.98,
+      "style": "cards",
+      "content": {
+        "heading": "Where the ideas live",
+        "cards": [
+          {
+            "label": "Trader interviews",
+            "sub": "Chat With Traders \u00b7 TraderLion \u00b7 Market Wizards"
+          },
+          {
+            "label": "Trading books",
+            "sub": "Weinstein \u00b7 O'Neil \u00b7 Minervini \u00b7 Raschke"
+          },
+          {
+            "label": "Academic papers",
+            "sub": "SSRN \u00b7 AQR \u00b7 Research Affiliates"
+          },
+          {
+            "label": "Twitter / X",
+            "sub": "Daily setups \u00b7 recurring patterns"
+          },
+          {
+            "label": "YouTube comments",
+            "sub": "What resonates \u00b7 trader variations"
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "start": 64.98,
+      "end": 148.15,
+      "style": "cards",
+      "content": {
+        "heading": "Where the ideas live",
+        "reveal": "all",
+        "cards": [
+          {
+            "label": "Trader interviews",
+            "sub": "Chat With Traders \u00b7 TraderLion \u00b7 Market Wizards"
+          },
+          {
+            "label": "Trading books",
+            "sub": "Weinstein \u00b7 O'Neil \u00b7 Minervini \u00b7 Raschke"
+          },
+          {
+            "label": "Academic papers",
+            "sub": "SSRN \u00b7 AQR \u00b7 Research Affiliates"
+          },
+          {
+            "label": "Twitter / X",
+            "sub": "Daily setups \u00b7 recurring patterns"
+          },
+          {
+            "label": "YouTube comments",
+            "sub": "What resonates \u00b7 trader variations"
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "start": 148.15,
+      "end": 155.59,
+      "style": "title",
+      "content": {
+        "eyebrow": "From story to system",
+        "title": "Turn the narrative into rules."
+      }
+    },
+    {
+      "id": 8,
+      "start": 155.59,
+      "end": 178.14,
+      "style": "compare",
+      "content": {
+        "heading": "Same idea \u00b7 two forms",
+        "cells": [
+          {
+            "label": "Narrative",
+            "value": "\u201cI buy great stories\u201d",
+            "tone": "bad"
+          },
+          {
+            "label": "Mechanical",
+            "value": "entry \u00b7 stop \u00b7 exit",
+            "tone": "good"
+          }
+        ],
+        "footnote": "Listen for the specifics: entry, stop, exit, filters."
+      }
+    },
+    {
+      "id": 9,
+      "start": 178.14,
+      "end": 189.64,
+      "style": "highlight",
+      "content": {
+        "before": "The test for every setup:",
+        "highlight": "Can code identify it, or do you need a human brain?"
+      }
+    },
+    {
+      "id": 10,
+      "start": 189.64,
+      "end": 209.72,
+      "style": "highlight",
+      "content": {
+        "before": "Win rates lie.",
+        "highlight": "Be skeptical of win-rate claims \u2014 test everything."
+      }
+    },
+    {
+      "id": 11,
+      "start": 209.72,
+      "end": 225.57,
+      "style": "highlight",
+      "content": {
+        "before": "Trended six months ago = priced in.",
+        "highlight": "Don't chase the most hyped strategy."
+      }
+    },
+    {
+      "id": 12,
+      "start": 225.57,
+      "end": 240.3,
+      "style": "funnel",
+      "content": {
+        "top": {
+          "value": "100",
+          "label": "ideas tested"
+        },
+        "bottom": {
+          "value": "3",
+          "label": "that actually work"
+        },
+        "caption": "Test 100 to find 3. That's not failure \u2014 that's the process."
+      }
+    },
+    {
+      "id": 13,
+      "start": 240.3,
+      "end": 255.64,
+      "style": "highlight",
+      "content": {
+        "before": "Treat ideas as hypotheses \u2014",
+        "highlight": "cheap to generate, cheap to test, most will be wrong."
+      }
+    },
+    {
+      "id": 14,
+      "start": 255.64,
+      "end": 274.94,
+      "style": "cards",
+      "content": {
+        "heading": "Span the three families",
+        "cards": [
+          {
+            "label": "Mean reversion",
+            "sub": "snap back to the mean"
+          },
+          {
+            "label": "Trend following",
+            "sub": "ride the move"
+          },
+          {
+            "label": "Breakouts, gaps & momentum",
+            "sub": "event-driven"
+          }
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "start": 274.94,
+      "end": 292.36,
+      "style": "highlight",
+      "content": {
+        "before": "What NOT to do:",
+        "highlight": "Don't start from the indicator \u2014 start from someone who's made money."
+      }
+    },
+    {
+      "id": 16,
+      "start": 292.36,
+      "end": 301.5,
+      "style": "title",
+      "content": {
+        "eyebrow": "Next",
+        "title": "Sweeping parameters.",
+        "subtitle": "And the trap almost everyone falls into."
+      }
+    }
+  ]
+}

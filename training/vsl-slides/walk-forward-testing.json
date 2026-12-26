@@ -1,0 +1,174 @@
+{
+  "title": "Walk-Forward Testing (synced)",
+  "audio": "narration.m4a",
+  "aspectRatio": "9:16",
+  "theme": "midnight",
+  "slides": [
+    {
+      "id": 1,
+      "start": 0.03,
+      "end": 19.73,
+      "style": "title",
+      "content": {
+        "eyebrow": "Module \u00b7 separating real from fake",
+        "title": "Walk-forward testing.",
+        "subtitle": "The closest thing we have to a solution for overfitting."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 2,
+      "start": 19.73,
+      "end": 50.76,
+      "style": "highlight",
+      "content": {
+        "before": "It separates a backtest that just looks good",
+        "highlight": "from a strategy that can make money."
+      }
+    },
+    {
+      "id": 3,
+      "start": 50.76,
+      "end": 60.39,
+      "style": "highlight",
+      "content": {
+        "before": "The only question that matters:",
+        "highlight": "How does it do on data it's never seen?"
+      }
+    },
+    {
+      "id": 4,
+      "start": 60.39,
+      "end": 91.24,
+      "style": "compare",
+      "content": {
+        "heading": "Split the history in two",
+        "cells": [
+          {
+            "label": "In-sample",
+            "value": "optimize, go nuts",
+            "tone": "good"
+          },
+          {
+            "label": "Out-of-sample",
+            "value": "run once, that's the answer",
+            "tone": "good"
+          }
+        ],
+        "footnote": "Develop and sweep on in-sample. Lock it. Touch out-of-sample exactly once."
+      }
+    },
+    {
+      "id": 5,
+      "start": 91.24,
+      "end": 118.34,
+      "style": "compare",
+      "content": {
+        "heading": "Same in-sample \u00b7 two verdicts",
+        "cells": [
+          {
+            "label": "25% IS \u2192 0% OOS",
+            "value": "overfit",
+            "tone": "bad"
+          },
+          {
+            "label": "25% IS \u2192 18% OOS",
+            "value": "real",
+            "tone": "good"
+          }
+        ],
+        "footnote": "Some decay is normal. A positive OOS in the same ballpark = a real edge."
+      }
+    },
+    {
+      "id": 6,
+      "start": 118.34,
+      "end": 138.41,
+      "style": "stat",
+      "content": {
+        "number": "60\u201380%",
+        "label": "healthy OOS as % of in-sample"
+      }
+    },
+    {
+      "id": 7,
+      "start": 138.41,
+      "end": 177.13,
+      "style": "rollingwindows",
+      "content": {
+        "results": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "caption": "Roll the window forward: optimize, then test on unseen data."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 8,
+      "start": 177.13,
+      "end": 188.33,
+      "style": "highlight",
+      "content": {
+        "before": "The bar:",
+        "highlight": "Want 4 of 5 windows positive."
+      }
+    },
+    {
+      "id": 9,
+      "start": 188.33,
+      "end": 305.96,
+      "style": "checklist",
+      "content": {
+        "heading": "Practical notes",
+        "items": [
+          {
+            "text": "Don't peek at OOS \u2014 that's information leakage",
+            "at": 190.03
+          },
+          {
+            "text": "Re-run it every year \u2014 markets change",
+            "at": 210.29
+          },
+          {
+            "text": "Don't over-interpret one result (multiple-comparison bias)",
+            "at": 230.24
+          },
+          {
+            "text": "Test the portfolio combo too \u2014 not just the parts",
+            "at": 248.82
+          },
+          {
+            "text": "OOS length matters \u2014 years, not months",
+            "at": 263.22
+          }
+        ]
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 10,
+      "start": 305.96,
+      "end": 320.05,
+      "style": "highlight",
+      "content": {
+        "before": "Fail walk-forward = almost certainly fake.",
+        "highlight": "Pass = might be real."
+      }
+    },
+    {
+      "id": 11,
+      "start": 320.05,
+      "end": 330.57,
+      "style": "title",
+      "content": {
+        "eyebrow": "Next",
+        "title": "The audit mindset.",
+        "subtitle": "Even a strategy that passes might be cheating."
+      }
+    }
+  ]
+}

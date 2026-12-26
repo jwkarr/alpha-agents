@@ -1,0 +1,428 @@
+{
+  "title": "Simplicity Wins (synced)",
+  "audio": "narration.m4a",
+  "aspectRatio": "9:16",
+  "theme": "midnight",
+  "slides": [
+    {
+      "id": 1,
+      "start": 0.03,
+      "end": 10.19,
+      "style": "title",
+      "content": {
+        "eyebrow": "Strategy basics",
+        "title": "Simplicity wins.",
+        "subtitle": "A deeply counterintuitive principle."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 2,
+      "start": 10.19,
+      "end": 23.03,
+      "style": "chartcompare",
+      "content": {
+        "chart": "demo.json",
+        "heading": "Same chart. Complex vs simple.",
+        "left": {
+          "tag": "COMPLEX \u00b7 8 filters",
+          "stat": "Sharpe 0.3",
+          "indicators": [
+            5,
+            10,
+            20,
+            50,
+            100,
+            150
+          ],
+          "trades": [
+            {
+              "i": 10,
+              "win": false
+            },
+            {
+              "i": 20,
+              "win": false
+            },
+            {
+              "i": 28,
+              "win": false
+            },
+            {
+              "i": 38,
+              "win": true
+            },
+            {
+              "i": 48,
+              "win": false
+            },
+            {
+              "i": 60,
+              "win": false
+            }
+          ]
+        },
+        "right": {
+          "tag": "SIMPLE \u00b7 1 rule",
+          "stat": "Sharpe 0.8",
+          "indicators": [
+            50
+          ],
+          "trades": [
+            {
+              "i": 16,
+              "win": true
+            },
+            {
+              "i": 58,
+              "win": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "start": 23.03,
+      "end": 46.34,
+      "style": "compare",
+      "content": {
+        "heading": "Software vs trading",
+        "cells": [
+          {
+            "label": "Software: + features",
+            "value": "\u2713",
+            "tone": "good"
+          },
+          {
+            "label": "Trading: + features",
+            "value": "\u2717",
+            "tone": "bad"
+          }
+        ],
+        "footnote": "More isn't more here."
+      }
+    },
+    {
+      "id": 4,
+      "start": 46.34,
+      "end": 52.52,
+      "style": "highlight",
+      "content": {
+        "before": "But trading isn't software.",
+        "highlight": "Every parameter is a knob you have to guess."
+      }
+    },
+    {
+      "id": 5,
+      "start": 52.52,
+      "end": 70.17,
+      "style": "bullets",
+      "content": {
+        "heading": "Each knob you add is\u2026",
+        "items": [
+          "another guess",
+          "another way to be wrong",
+          "another chance to overfit"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "id": 6,
+      "start": 70.17,
+      "end": 86.3,
+      "style": "overfit",
+      "content": {
+        "caption": "More knobs fit the noise in-sample \u2014 then fall apart live."
+      }
+    },
+    {
+      "id": 7,
+      "start": 86.3,
+      "end": 88.7,
+      "style": "title",
+      "content": {
+        "eyebrow": "A pattern I see constantly",
+        "title": "Watch the Sharpe climb."
+      }
+    },
+    {
+      "id": 8,
+      "start": 88.7,
+      "end": 113.61,
+      "style": "ladder",
+      "content": {
+        "heading": "Add a filter\u2026 watch the Sharpe climb",
+        "baseline": 0.8,
+        "baselineLabel": "simple = 0.8 (real)",
+        "bars": [
+          {
+            "label": "simple",
+            "value": 0.8
+          },
+          {
+            "label": "+ volume",
+            "value": 0.95
+          },
+          {
+            "label": "+ RSI",
+            "value": 1.1
+          },
+          {
+            "label": "+ time",
+            "value": 1.3
+          },
+          {
+            "label": "+ more",
+            "value": 1.5
+          },
+          {
+            "label": "8 filters",
+            "value": 1.6
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "start": 113.61,
+      "end": 123.93,
+      "style": "compare",
+      "content": {
+        "heading": "Same strategy \u00b7 in-sample vs live",
+        "cells": [
+          {
+            "label": "In-sample (8 filters)",
+            "value": "1.6",
+            "tone": "good"
+          },
+          {
+            "label": "Out-of-sample",
+            "value": "0.3",
+            "tone": "bad"
+          }
+        ],
+        "footnote": "Every filter was fitting to noise."
+      }
+    },
+    {
+      "id": 10,
+      "start": 123.93,
+      "end": 137.4,
+      "style": "stat",
+      "content": {
+        "number": "0.8",
+        "label": "the simple version, live \u2014 ugly but honest"
+      }
+    },
+    {
+      "id": 11,
+      "start": 137.4,
+      "end": 148.74,
+      "style": "text",
+      "content": {
+        "text": "The urge is strong. A rising backtest number feels like progress. Most of it is fake."
+      }
+    },
+    {
+      "id": 12,
+      "start": 148.74,
+      "end": 157.79,
+      "style": "title",
+      "content": {
+        "eyebrow": "The discipline",
+        "title": "Start with the minimum version."
+      }
+    },
+    {
+      "id": 13,
+      "start": 157.79,
+      "end": 168.79,
+      "style": "highlight",
+      "content": {
+        "before": "Add nothing unless it proves out-of-sample \u2014",
+        "highlight": "and even then, be suspicious."
+      }
+    },
+    {
+      "id": 14,
+      "start": 168.79,
+      "end": 190.22,
+      "style": "quote",
+      "content": {
+        "quote": "Buy when price is above the 200-day MA and RSI is oversold; sell when RSI recovers.",
+        "attribution": "One sentence = simple enough to trust"
+      }
+    },
+    {
+      "id": 15,
+      "start": 190.22,
+      "end": 202.62,
+      "style": "bullets",
+      "content": {
+        "heading": "Use the oldest version that still works",
+        "items": [
+          {
+            "text": "MA crossovers \u2014 since the 1970s",
+            "at": 190.22
+          },
+          {
+            "text": "RSI \u2014 since the 1970s",
+            "at": 194.18
+          },
+          {
+            "text": "Momentum \u2014 since the 1980s",
+            "at": 195.94
+          }
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "start": 202.62,
+      "end": 226.39,
+      "style": "highlight",
+      "content": {
+        "before": "Bolt something novel onto a classic idea?",
+        "highlight": "The novel part is what fails."
+      }
+    },
+    {
+      "id": 17,
+      "start": 226.39,
+      "end": 238.31,
+      "style": "quote",
+      "content": {
+        "quote": "Given two explanations, the simpler one is usually right.",
+        "attribution": "Occam's razor"
+      }
+    },
+    {
+      "id": 18,
+      "start": 238.31,
+      "end": 253.56,
+      "style": "checklist",
+      "content": {
+        "heading": "A simple strategy is also\u2026",
+        "items": [
+          {
+            "text": "Easier to implement",
+            "at": 239.39
+          },
+          {
+            "text": "Easier to debug",
+            "at": 240.7
+          },
+          {
+            "text": "Easier to monitor",
+            "at": 241.78
+          },
+          {
+            "text": "Easier to explain",
+            "at": 243.82
+          },
+          {
+            "text": "Easier to trust in a drawdown",
+            "at": 245.7
+          }
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "start": 253.56,
+      "end": 268.9,
+      "style": "highlight",
+      "content": {
+        "before": "Before you add anything, ask:",
+        "highlight": "what can I remove?"
+      }
+    },
+    {
+      "id": 20,
+      "start": 268.9,
+      "end": 276.4,
+      "style": "title",
+      "content": {
+        "title": "Cut before you add.",
+        "subtitle": "Remove before you include. Subtract before you sum."
+      }
+    },
+    {
+      "id": 21,
+      "start": 276.4,
+      "end": 293.71,
+      "style": "portfolio",
+      "content": {
+        "caption": "3 simple, uncorrelated \u2192 smooth. Diversification beats optimization."
+      }
+    },
+    {
+      "id": 22,
+      "start": 293.71,
+      "end": 302.57,
+      "style": "title",
+      "content": {
+        "eyebrow": "The takeaway",
+        "title": "The simplest version usually wins.",
+        "subtitle": "Fight the urge to complicate."
+      }
+    },
+    {
+      "id": 23,
+      "start": 302.57,
+      "end": 320.86,
+      "style": "checklist",
+      "content": {
+        "heading": "Strategy Basics \u2014 your toolkit",
+        "items": [
+          {
+            "text": "The 3 strategy families",
+            "at": 302.79
+          },
+          {
+            "text": "Where to find ideas",
+            "at": 304.45
+          },
+          {
+            "text": "Tune without overfitting",
+            "at": 305.95
+          },
+          {
+            "text": "Walk-forward validation",
+            "at": 308.54
+          },
+          {
+            "text": "Audit for bugs",
+            "at": 311.28
+          },
+          {
+            "text": "Keep it simple",
+            "at": 312.98
+          }
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "start": 320.86,
+      "end": 327.3,
+      "style": "title",
+      "content": {
+        "eyebrow": "Next: Portfolio Optimization",
+        "title": "The edge isn't the strategy.",
+        "subtitle": "It's the portfolio."
+      }
+    },
+    {
+      "id": 25,
+      "start": 327.3,
+      "end": 329.18,
+      "style": "title",
+      "content": {
+        "title": "See you in the next module."
+      }
+    }
+  ]
+}

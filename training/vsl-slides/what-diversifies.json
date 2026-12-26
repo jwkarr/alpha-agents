@@ -1,0 +1,363 @@
+{
+  "title": "What Actually Diversifies (synced)",
+  "audio": "narration.m4a",
+  "aspectRatio": "9:16",
+  "theme": "midnight",
+  "slides": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 3.5,
+      "style": "title",
+      "content": {
+        "eyebrow": "Portfolio Optimization",
+        "title": "What actually diversifies.",
+        "subtitle": "The four real diversifiers."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 2,
+      "start": 3.5,
+      "end": 14.31,
+      "style": "highlight",
+      "content": {
+        "before": "Last time: 9 \"different\" strategies were secretly the same bet.",
+        "highlight": "Real diversification changes the return source \u2014 not the entry signal."
+      }
+    },
+    {
+      "id": 3,
+      "start": 14.31,
+      "end": 18.79,
+      "style": "title",
+      "content": {
+        "eyebrow": "Module \u00b7 building a real portfolio",
+        "title": "What actually diversifies.",
+        "subtitle": "Four buckets that genuinely change the return source."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 4,
+      "start": 18.79,
+      "end": 24.69,
+      "style": "cards",
+      "content": {
+        "heading": "The four real diversifiers",
+        "cards": [
+          {
+            "label": "Different asset classes",
+            "sub": "stocks \u00b7 gold \u00b7 crypto",
+            "icon": "\ud83c\udf10"
+          },
+          {
+            "label": "Different time slices",
+            "sub": "overnight vs. intraday",
+            "icon": "\u23f1\ufe0f"
+          },
+          {
+            "label": "The short side",
+            "sub": "earn while equities fall",
+            "icon": "\ud83d\udcc9"
+          },
+          {
+            "label": "Different mechanisms",
+            "sub": "fail in different weather",
+            "icon": "\ud83d\udd00"
+          }
+        ]
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 5,
+      "start": 24.69,
+      "end": 32.45,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bucket 1",
+        "ghost": "01",
+        "title": "Different asset classes.",
+        "subtitle": "Obvious \u2014 but only if you match the tool to the asset."
+      }
+    },
+    {
+      "id": 6,
+      "start": 32.45,
+      "end": 64.97,
+      "style": "compare",
+      "content": {
+        "heading": "Each asset has its own personality",
+        "cells": [
+          {
+            "label": "Equities",
+            "value": "mean-revert",
+            "tone": "good"
+          },
+          {
+            "label": "Gold",
+            "value": "trend-follow",
+            "tone": "good"
+          },
+          {
+            "label": "Crypto",
+            "value": "long trend + short MR",
+            "tone": "good"
+          }
+        ],
+        "footnote": "Match the tool to the asset \u2014 then the streams decorrelate by force."
+      }
+    },
+    {
+      "id": 7,
+      "start": 64.97,
+      "end": 94.42,
+      "style": "corrpair",
+      "content": {
+        "mode": "opposite",
+        "value": "\u22120.7",
+        "labelA": "Leveraged tech",
+        "labelB": "Gold",
+        "heading": "The standout: gold",
+        "caption": "Gold rose in 9 of the 10 worst tech drawdowns \u2014 negative crisis correlation."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 8,
+      "start": 94.42,
+      "end": 104.64,
+      "style": "compare",
+      "content": {
+        "heading": "Managed futures, 2008",
+        "cells": [
+          {
+            "label": "S&P 500",
+            "value": "\u221237%",
+            "tone": "bad"
+          },
+          {
+            "label": "Managed futures",
+            "value": "+14%",
+            "tone": "good"
+          }
+        ],
+        "footnote": "Long-run correlation \u2248 \u22120.17. A return stream that earns while equities burn."
+      }
+    },
+    {
+      "id": 9,
+      "start": 104.64,
+      "end": 126.03,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bucket 2 \u00b7 the breakthrough",
+        "ghost": "02",
+        "title": "Slice the day.",
+        "subtitle": "The single biggest breakthrough of the entire project."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 10,
+      "start": 126.03,
+      "end": 135.74,
+      "style": "highlight",
+      "content": {
+        "before": "Each day isn't one return \u2014 it's two sessions:",
+        "highlight": "overnight, then intraday."
+      }
+    },
+    {
+      "id": 11,
+      "start": 135.74,
+      "end": 161.61,
+      "style": "corrpair",
+      "content": {
+        "mode": "unrelated",
+        "value": "0.003",
+        "labelA": "Overnight",
+        "labelB": "Daytime",
+        "heading": "Overnight vs. daytime",
+        "caption": "About as unrelated as anything we've ever found \u2014 different slices of time can't step on each other."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 12,
+      "start": 161.61,
+      "end": 174.69,
+      "style": "compare",
+      "content": {
+        "heading": "Add the overnight stream",
+        "cells": [
+          {
+            "label": "Sharpe before",
+            "value": "1.14",
+            "tone": "bad"
+          },
+          {
+            "label": "Sharpe after",
+            "value": "1.68",
+            "tone": "good"
+          }
+        ],
+        "footnote": "+47% in risk-adjusted return \u2014 same stocks, different time slice."
+      }
+    },
+    {
+      "id": 13,
+      "start": 174.69,
+      "end": 185.45,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bucket 3",
+        "ghost": "03",
+        "title": "The short side.",
+        "subtitle": "The missing piece for a portfolio that's all long."
+      }
+    },
+    {
+      "id": 14,
+      "start": 185.45,
+      "end": 199.42,
+      "style": "highlight",
+      "content": {
+        "before": "In a real panic, long stuff falls together.",
+        "highlight": "Only the short side earns while equities fall."
+      }
+    },
+    {
+      "id": 15,
+      "start": 199.42,
+      "end": 223.58,
+      "style": "compare",
+      "content": {
+        "heading": "Long-only vs. having a short",
+        "cells": [
+          {
+            "label": "All-long",
+            "value": "falls together in a crash",
+            "tone": "bad"
+          },
+          {
+            "label": "Market-neutral / short",
+            "value": "earns in the crash",
+            "tone": "good"
+          }
+        ],
+        "footnote": "Net market exposure \u2248 zero by construction \u2014 that's how multi-strats hold the line."
+      }
+    },
+    {
+      "id": 16,
+      "start": 223.58,
+      "end": 238.58,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bucket 4 \u00b7 the subtle one",
+        "ghost": "04",
+        "title": "Different mechanisms.",
+        "subtitle": "Diversify without leaving equities \u2014 by how strategies fail."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 17,
+      "start": 238.58,
+      "end": 277.61,
+      "style": "portfolio",
+      "content": {
+        "caption": "Q1 2025: the workhorse's worst quarter became the portfolio's best."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 18,
+      "start": 277.61,
+      "end": 306.45,
+      "style": "cards",
+      "content": {
+        "heading": "Four legs, four mechanisms",
+        "cards": [
+          {
+            "label": "Intraday MR",
+            "sub": "leveraged tech \u2014 the workhorse",
+            "icon": "\ud83d\udc0e"
+          },
+          {
+            "label": "Defensive utilities",
+            "sub": "bid when money rotates to safety",
+            "icon": "\ud83d\udee1\ufe0f"
+          },
+          {
+            "label": "Volatility vehicle",
+            "sub": "alive when things get jumpy",
+            "icon": "\u26a1"
+          },
+          {
+            "label": "Short inverse fund",
+            "sub": "earns on the way down",
+            "icon": "\ud83d\udcc9"
+          }
+        ],
+        "reveal": "all"
+      }
+    },
+    {
+      "id": 19,
+      "start": 306.45,
+      "end": 342.96,
+      "style": "highlight",
+      "content": {
+        "before": "The principle from this bucket:",
+        "highlight": "Build a portfolio whose pieces FAIL in different weather."
+      }
+    },
+    {
+      "id": 20,
+      "start": 342.96,
+      "end": 360.23,
+      "style": "highlight",
+      "content": {
+        "before": "Stacking-only partners:",
+        "highlight": "mediocre alone, load-bearing in the portfolio."
+      }
+    },
+    {
+      "id": 21,
+      "start": 360.23,
+      "end": 404.9,
+      "style": "compare",
+      "content": {
+        "heading": "Two different questions",
+        "cells": [
+          {
+            "label": "Lone question",
+            "value": "Is it good?",
+            "tone": "bad"
+          },
+          {
+            "label": "Portfolio question",
+            "value": "Does it earn when my other stuff doesn't?",
+            "tone": "good"
+          }
+        ],
+        "footnote": "The second question is the one that builds a smooth equity curve."
+      }
+    },
+    {
+      "id": 22,
+      "start": 404.9,
+      "end": 426.05,
+      "style": "title",
+      "content": {
+        "eyebrow": "Next",
+        "title": "Auditing the portfolio.",
+        "subtitle": "Stack four strategies and the gorgeous number lies in brand-new ways."
+      },
+      "sfx": "swooshlong"
+    }
+  ]
+}

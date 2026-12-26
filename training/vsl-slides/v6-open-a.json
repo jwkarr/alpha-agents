@@ -1,0 +1,47 @@
+{
+  "title": "V6 Champion — open A",
+  "category": [
+    "Supervisor",
+    "V6"
+  ],
+  "pip": {
+    "src": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/champion/vsl-v6-open-a/video/hook_avatar_v6_9x16.mp4",
+    "size": "lg",
+    "show": [
+      {
+        "start": 0,
+        "end": 10.08
+      }
+    ]
+  },
+  "audio": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/champion/vsl-v6-open-a/narration.mp3",
+  "aspectRatio": "16:9",
+  "theme": {
+    "background": "#0b0a12",
+    "foreground": "#e9edf2",
+    "accent": "#a78bfa"
+  },
+  "slides": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 283.53,
+      "style": "v2champ",
+      "content": {
+        "label": "Open A — Inside the Mind + body",
+        "variant": "a"
+      }
+    }
+  ],
+  "images": {
+    "dux_chart.jpg": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/champion/_shared/dux_chart.webp",
+    "dux_face.jpg": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/champion/_shared/dux_face.webp",
+    "dux_whiteboard.jpg": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/champion/_shared/dux_whiteboard.webp",
+    "sil_1.jpg": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/champion/_shared/sil_1.webp",
+    "sil_2.jpg": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/champion/_shared/sil_2.webp",
+    "sil_3.jpg": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/champion/_shared/sil_3.webp",
+    "trader_1.jpg": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/champion/_shared/trader_1.webp",
+    "trader_2.jpg": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/champion/_shared/trader_2.webp",
+    "trader_3.jpg": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/champion/_shared/trader_3.webp"
+  }
+}

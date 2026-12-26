@@ -1,0 +1,126 @@
+{
+  "title": "V2 Film — open H",
+  "category": [
+    "Supervisor",
+    "V2"
+  ],
+  "pip": {
+    "src": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/supervisor/vsl-v2-open-h/video/hook_avatar5_9x16.mp4",
+    "size": "lg",
+    "show": [
+      {
+        "start": 0,
+        "end": 9.15
+      }
+    ]
+  },
+  "audio": "https://zeig12rsuprvdud0.public.blob.vercel-storage.com/supervisor/vsl-v2-open-h/narration.mp3",
+  "aspectRatio": "16:9",
+  "theme": {
+    "background": "#0b0a12",
+    "foreground": "#e9edf2",
+    "accent": "#a78bfa"
+  },
+  "slides": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 61.68,
+      "style": "v2film",
+      "content": {
+        "label": "Open H — Can Pass… Just Too Slow",
+        "variant": "h"
+      }
+    },
+    {
+      "id": 2,
+      "start": 61.68,
+      "end": 115.53,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 2 — The setup (PDH break)",
+        "variant": "h"
+      }
+    },
+    {
+      "id": 3,
+      "start": 115.53,
+      "end": 137.46,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 3 — The return (+38R)",
+        "variant": "h"
+      }
+    },
+    {
+      "id": 4,
+      "start": 137.46,
+      "end": 180.34,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 4 — The problem (blown at 17)",
+        "variant": "h"
+      }
+    },
+    {
+      "id": 5,
+      "start": 180.34,
+      "end": 228.13,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 5 — The supervisor (2/5 skip)",
+        "variant": "h"
+      }
+    },
+    {
+      "id": 6,
+      "start": 228.13,
+      "end": 247.42,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 7 — Grade-4 only (+19R)",
+        "variant": "h"
+      }
+    },
+    {
+      "id": 7,
+      "start": 247.42,
+      "end": 274.68,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 8 — The two lists",
+        "variant": "h"
+      }
+    },
+    {
+      "id": 8,
+      "start": 274.68,
+      "end": 300.68,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 9 — Passes at trade five",
+        "variant": "h"
+      }
+    },
+    {
+      "id": 9,
+      "start": 300.68,
+      "end": 316.24,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 10 — The reasoning is visible",
+        "variant": "h"
+      }
+    },
+    {
+      "id": 10,
+      "start": 316.24,
+      "end": 353.95,
+      "style": "v2film",
+      "content": {
+        "label": "Beat 11 — CTA",
+        "variant": "h"
+      }
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "title": "The Correlation Trap",
+  "audio": "narration.m4a",
+  "aspectRatio": "9:16",
+  "theme": "midnight",
+  "slides": [
+    {
+      "id": 1,
+      "start": 0.03,
+      "end": 16.47,
+      "style": "title",
+      "content": {
+        "eyebrow": "Portfolio \u00b7 Lesson",
+        "ghost": "\u03c1",
+        "title": "The Correlation Trap",
+        "subtitle": "The simplest portfolio mistake there is \u2014 and it cost me nine strategies."
+      }
+    },
+    {
+      "id": 2,
+      "start": 16.47,
+      "end": 29.23,
+      "style": "cards",
+      "content": {
+        "heading": "Strategies that feel completely different",
+        "cards": [
+          {
+            "label": "Different names",
+            "sub": "9 separate strategies"
+          },
+          {
+            "label": "Different indicators",
+            "sub": "RSI \u00b7 MA \u00b7 breakout"
+          },
+          {
+            "label": "Different entry rules",
+            "sub": "each its own logic"
+          },
+          {
+            "label": "Different oversold lines",
+            "sub": "RSI 25 / 30 / 35"
+          },
+          {
+            "label": "Different exits",
+            "sub": "time \u00b7 target \u00b7 trail"
+          },
+          {
+            "label": "Different stocks",
+            "sub": "tech \u00b7 staples \u00b7 cyclicals"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "start": 29.23,
+      "end": 64.78,
+      "style": "highlight",
+      "content": {
+        "before": "Then you measure the correlation matrix:",
+        "highlight": "Your \u201cdiversified portfolio\u201d is one bet wearing different outfits."
+      }
+    },
+    {
+      "id": 4,
+      "start": 64.78,
+      "end": 78.46,
+      "style": "corrmatrix",
+      "content": {
+        "heading": "Each strategy vs. the existing trend portfolio",
+        "labels": [
+          "MR1",
+          "MR2",
+          "MR3",
+          "MR4",
+          "MR5",
+          "MR6",
+          "MR7",
+          "MR8",
+          "MR9",
+          "Trend"
+        ],
+        "values": [
+          [
+            1.0,
+            0.41,
+            0.38,
+            0.33,
+            0.45,
+            0.29,
+            0.36,
+            0.4,
+            0.31,
+            0.18
+          ],
+          [
+            0.41,
+            1.0,
+            0.44,
+            0.37,
+            0.39,
+            0.34,
+            0.42,
+            0.3,
+            0.35,
+            0.27
+          ],
+          [
+            0.38,
+            0.44,
+            1.0,
+            0.4,
+            0.36,
+            0.31,
+            0.45,
+            0.38,
+            0.33,
+            0.34
+          ],
+          [
+            0.33,
+            0.37,
+            0.4,
+            1.0,
+            0.42,
+            0.39,
+            0.35,
+            0.41,
+            0.3,
+            0.39
+          ],
+          [
+            0.45,
+            0.39,
+            0.36,
+            0.42,
+            1.0,
+            0.37,
+            0.44,
+            0.33,
+            0.4,
+            0.46
+          ],
+          [
+            0.29,
+            0.34,
+            0.31,
+            0.39,
+            0.37,
+            1.0,
+            0.38,
+            0.42,
+            0.36,
+            0.51
+          ],
+          [
+            0.36,
+            0.42,
+            0.45,
+            0.35,
+            0.44,
+            0.38,
+            1.0,
+            0.4,
+            0.43,
+            0.55
+          ],
+          [
+            0.4,
+            0.3,
+            0.38,
+            0.41,
+            0.33,
+            0.42,
+            0.4,
+            1.0,
+            0.39,
+            0.58
+          ],
+          [
+            0.31,
+            0.35,
+            0.33,
+            0.3,
+            0.4,
+            0.36,
+            0.43,
+            0.39,
+            1.0,
+            0.62
+          ],
+          [
+            0.18,
+            0.27,
+            0.34,
+            0.39,
+            0.46,
+            0.51,
+            0.55,
+            0.58,
+            0.62,
+            1.0
+          ]
+        ],
+        "highlightCol": 9,
+        "caption": "Every one came back positively correlated \u2014 +0.18 to +0.62."
+      }
+    },
+    {
+      "id": 5,
+      "start": 78.46,
+      "end": 103.16,
+      "style": "highlight",
+      "content": {
+        "before": "We set out to add the natural diversifier \u2014",
+        "highlight": "and added nine copies of the bet we already had."
+      }
+    },
+    {
+      "id": 6,
+      "start": 103.16,
+      "end": 119.17,
+      "style": "title",
+      "content": {
+        "eyebrow": "The culprit",
+        "title": "The 200-day MA filter.",
+        "subtitle": "One sensible rule, hidden inside all nine."
+      }
+    },
+    {
+      "id": 7,
+      "start": 119.17,
+      "end": 149.14,
+      "style": "chart",
+      "content": {
+        "chart": "clean-uptrend.json",
+        "regimeTint": true,
+        "captions": [
+          {
+            "text": "Only buy the dip when price is above the 200-day MA.",
+            "at": 119.17
+          },
+          {
+            "text": "\u2192 long in uptrends, cash in downtrends.",
+            "at": 123.23
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "start": 149.14,
+      "end": 191.31,
+      "style": "compare",
+      "content": {
+        "heading": "Strip away the entry signal",
+        "cells": [
+          {
+            "label": "Trend following",
+            "value": "Long in uptrend / cash in downtrend",
+            "tone": "good"
+          },
+          {
+            "label": "Mean-rev + 200-day filter",
+            "value": "Long in uptrend / cash in downtrend",
+            "tone": "good"
+          }
+        ],
+        "footnote": "Same exposure. One buys dips, one rides breakouts \u2014 underneath, identical."
+      }
+    },
+    {
+      "id": 9,
+      "start": 191.31,
+      "end": 215.39,
+      "style": "highlight",
+      "content": {
+        "before": "True diversification changes the return",
+        "highlight": "SOURCE \u2014 not the entry signal."
+      }
+    },
+    {
+      "id": 10,
+      "start": 215.39,
+      "end": 240.34,
+      "style": "highlight",
+      "content": {
+        "before": "The indicator is cosmetic.",
+        "highlight": "The exposure determines correlation."
+      }
+    },
+    {
+      "id": 11,
+      "start": 240.34,
+      "end": 296.42,
+      "style": "checklist",
+      "content": {
+        "heading": "The exposure test \u2014 before you backtest",
+        "items": [
+          {
+            "text": "Long or short?",
+            "at": 256.74
+          },
+          {
+            "text": "Which asset class?",
+            "at": 257.96
+          },
+          {
+            "text": "Under what market condition can it hold?",
+            "at": 258.94
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "start": 296.42,
+      "end": 308.0,
+      "style": "highlight",
+      "content": {
+        "before": "Rip out the filter to decorrelate?",
+        "highlight": "Now you\u2019re catching falling knives."
+      }
+    },
+    {
+      "id": 13,
+      "start": 308.0,
+      "end": 349.21,
+      "style": "chart",
+      "content": {
+        "chart": "downtrend-failing-bounces.json",
+        "caption": "Buy dips in a downtrend \u2014 every bounce fails."
+      }
+    },
+    {
+      "id": 14,
+      "start": 349.21,
+      "end": 352.29,
+      "style": "title",
+      "content": {
+        "eyebrow": "Next",
+        "title": "What actually diversifies.",
+        "subtitle": "A genuinely different return source \u2014 not a different entry signal."
+      }
+    }
+  ]
+}

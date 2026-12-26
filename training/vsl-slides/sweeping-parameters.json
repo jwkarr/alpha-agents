@@ -1,0 +1,232 @@
+{
+  "title": "Sweeping Parameters (synced)",
+  "audio": "narration.m4a",
+  "aspectRatio": "9:16",
+  "theme": "midnight",
+  "slides": [
+    {
+      "id": 1,
+      "start": 0.31,
+      "end": 6.33,
+      "style": "title",
+      "content": {
+        "eyebrow": "Backtesting \u00b7 06",
+        "title": "Sweeping parameters.",
+        "subtitle": "Or: how to overfit without noticing."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 2,
+      "start": 6.33,
+      "end": 19.91,
+      "style": "bullets",
+      "content": {
+        "heading": "Every strategy has knobs to set",
+        "items": [
+          {
+            "text": "How oversold? RSI < 10 / 15 / 20",
+            "at": 8.03
+          },
+          {
+            "text": "Which trend? MA 50 / 100 / 200",
+            "at": 13.49
+          },
+          {
+            "text": "How long? hold 5 / 20 / 60 days",
+            "at": 16.81
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "start": 19.91,
+      "end": 37.44,
+      "style": "highlight",
+      "content": {
+        "before": "Test many values to find the best \u2014",
+        "highlight": "that's parameter sweeping."
+      }
+    },
+    {
+      "id": 4,
+      "start": 37.44,
+      "end": 70.74,
+      "style": "text",
+      "content": {
+        "text": "Run the backtest at every value, record each result. You end up with a table \u2014 every parameter combination, sorted by Sharpe, CAGR, or win rate."
+      }
+    },
+    {
+      "id": 5,
+      "start": 70.74,
+      "end": 84.9,
+      "style": "highlight",
+      "content": {
+        "before": "You find the single best row and start trading.",
+        "highlight": "Pick the single best row? You just overfit."
+      }
+    },
+    {
+      "id": 6,
+      "start": 84.9,
+      "end": 101.66,
+      "style": "title",
+      "content": {
+        "eyebrow": "The trap",
+        "title": "One row looks amazing \u2014 by luck.",
+        "subtitle": "Test 500 combos, one wins on noise alone."
+      }
+    },
+    {
+      "id": 7,
+      "start": 101.66,
+      "end": 124.4,
+      "style": "highlight",
+      "content": {
+        "before": "Shift the dates, swap the tickers \u2014",
+        "highlight": "the 'best' combination collapses."
+      }
+    },
+    {
+      "id": 8,
+      "start": 124.4,
+      "end": 137.21,
+      "style": "title",
+      "content": {
+        "eyebrow": "The mental model",
+        "title": "Look at the shape of the surface.",
+        "subtitle": "Each combo is a point. Height = performance."
+      }
+    },
+    {
+      "id": 9,
+      "start": 137.21,
+      "end": 148.77,
+      "style": "heatmap",
+      "content": {
+        "mode": "plateau",
+        "colLabel": "RSI threshold",
+        "rowLabel": "hold period",
+        "caption": "Robust: a broad plateau of good values."
+      },
+      "sfx": "swoosh"
+    },
+    {
+      "id": 10,
+      "start": 148.77,
+      "end": 167.91,
+      "style": "heatmap",
+      "content": {
+        "mode": "spike",
+        "colLabel": "RSI threshold",
+        "rowLabel": "hold period",
+        "caption": "Overfit: a lone spike. A lottery ticket."
+      },
+      "sfx": "swoosh"
+    },
+    {
+      "id": 11,
+      "start": 167.91,
+      "end": 196.02,
+      "style": "ladder",
+      "content": {
+        "heading": "Robust \u00b7 neighbors agree (gentle slope)",
+        "baseline": 1.0,
+        "baselineLabel": "still good",
+        "bars": [
+          {
+            "label": "RSI < 10",
+            "value": 1.2
+          },
+          {
+            "label": "RSI < 15",
+            "value": 1.1
+          },
+          {
+            "label": "RSI < 20",
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "start": 196.02,
+      "end": 203.16,
+      "style": "ladder",
+      "content": {
+        "heading": "Overfit \u00b7 neighbors fall off a cliff",
+        "bars": [
+          {
+            "label": "RSI < 8",
+            "value": 0.3,
+            "tone": "bad"
+          },
+          {
+            "label": "RSI < 10",
+            "value": 1.8
+          },
+          {
+            "label": "RSI < 12",
+            "value": 0.4,
+            "tone": "bad"
+          }
+        ]
+      },
+      "sfx": "thud"
+    },
+    {
+      "id": 13,
+      "start": 203.16,
+      "end": 213.28,
+      "style": "highlight",
+      "content": {
+        "before": "Don't pick the peak.",
+        "highlight": "Pick the middle of the plateau."
+      }
+    },
+    {
+      "id": 14,
+      "start": 213.28,
+      "end": 229.32,
+      "style": "stat",
+      "content": {
+        "number": "100,000",
+        "label": "tests from 5 params \u00d7 10 values"
+      }
+    },
+    {
+      "id": 15,
+      "start": 229.32,
+      "end": 276.58,
+      "style": "highlight",
+      "content": {
+        "before": "More knobs, more ways for noise to win.",
+        "highlight": "Sweep as few knobs as possible."
+      }
+    },
+    {
+      "id": 16,
+      "start": 276.58,
+      "end": 295.3,
+      "style": "highlight",
+      "content": {
+        "before": "It worked on this slice of data. That's all.",
+        "highlight": "Sweeping gives hypotheses, not answers."
+      }
+    },
+    {
+      "id": 17,
+      "start": 295.3,
+      "end": 303.24,
+      "style": "title",
+      "content": {
+        "eyebrow": "Next",
+        "title": "Walk-forward testing.",
+        "subtitle": "Test it on data it's never seen. See you there."
+      }
+    }
+  ]
+}

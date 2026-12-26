@@ -1,0 +1,394 @@
+{
+  "title": "Trend Following Explained (synced)",
+  "audio": "narration.m4a",
+  "aspectRatio": "9:16",
+  "theme": "midnight",
+  "slides": [
+    {
+      "id": 1,
+      "start": 0.52,
+      "end": 5.88,
+      "style": "title",
+      "content": {
+        "eyebrow": "Strategy family \u00b7 02",
+        "title": "Trend following.",
+        "subtitle": "The other side of the coin."
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 2,
+      "start": 5.88,
+      "end": 9.26,
+      "style": "highlight",
+      "content": {
+        "before": "Mean reversion fades extremes.",
+        "highlight": "Trend following: ride extremes \u2014 don't fade them."
+      }
+    },
+    {
+      "id": 3,
+      "start": 9.26,
+      "end": 37.46,
+      "style": "chart",
+      "content": {
+        "chart": "clean-uptrend.json",
+        "reveal": "full",
+        "captions": [
+          {
+            "at": 0,
+            "text": "A real trend: one direction, day after day."
+          },
+          {
+            "at": 11.44,
+            "text": "You wait for direction\u2026 then go with it."
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "start": 37.46,
+      "end": 39.2,
+      "style": "highlight",
+      "content": {
+        "before": "Why it works:",
+        "highlight": "Big money moves slowly."
+      }
+    },
+    {
+      "id": 5,
+      "start": 39.2,
+      "end": 53.63,
+      "style": "title",
+      "content": {
+        "eyebrow": "Why trends last",
+        "title": "Institutions accumulate over months.",
+        "subtitle": "Real trends have fuel behind them."
+      }
+    },
+    {
+      "id": 6,
+      "start": 53.63,
+      "end": 65.55,
+      "style": "highlight",
+      "content": {
+        "before": "Then narratives form \u2014",
+        "highlight": "the trend creates more trend."
+      }
+    },
+    {
+      "id": 7,
+      "start": 65.55,
+      "end": 76.22,
+      "style": "highlight",
+      "content": {
+        "before": "The edge:",
+        "highlight": "Trends last longer and go further than people think."
+      }
+    },
+    {
+      "id": 8,
+      "start": 76.22,
+      "end": 109.69,
+      "style": "flow",
+      "content": {
+        "heading": "Three ingredients",
+        "steps": [
+          {
+            "label": "1 \u00b7 Measure direction",
+            "sub": "moving average \u2014 price above a rising MA"
+          },
+          {
+            "label": "2 \u00b7 Entry trigger",
+            "sub": "MA cross, or a pullback in the trend"
+          },
+          {
+            "label": "3 \u00b7 Trailing exit",
+            "sub": "out when the trend breaks \u2014 not on a +10% pop",
+            "kind": "accent"
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "start": 109.69,
+      "end": 121.98,
+      "style": "highlight",
+      "content": {
+        "before": "You don't exit because it went up 10%.",
+        "highlight": "You exit because the direction changed."
+      }
+    },
+    {
+      "id": 10,
+      "start": 121.98,
+      "end": 127.96,
+      "style": "chart",
+      "content": {
+        "chart": "OCUL.json",
+        "area": true,
+        "trade": {
+          "base": {
+            "from": "2023-11-22",
+            "to": "2023-12-18",
+            "low": 2.33,
+            "high": 3.97
+          },
+          "entry": {
+            "date": "2024-01-16",
+            "price": 4.36
+          },
+          "trail": true,
+          "exit": {
+            "date": "2024-03-07",
+            "price": 10.32,
+            "label": "+9.76R"
+          }
+        },
+        "captions": [
+          {
+            "at": 0,
+            "text": "Let winners run: hold the trail until the trend breaks."
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "start": 127.96,
+      "end": 143.14,
+      "style": "compare",
+      "content": {
+        "heading": "Win rate, by family",
+        "cells": [
+          {
+            "label": "Mean reversion",
+            "value": "60\u201375%",
+            "tone": "good"
+          },
+          {
+            "label": "Trend following",
+            "value": "25\u201340%",
+            "tone": "bad"
+          }
+        ],
+        "footnote": "Most trend trades are small losses."
+      }
+    },
+    {
+      "id": 12,
+      "start": 143.14,
+      "end": 149.48,
+      "style": "distribution",
+      "content": {
+        "curve": "equity.json",
+        "captions": [
+          {
+            "at": 0,
+            "text": "Low win rate, fat right tail \u2014 a few huge winners carry it."
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "start": 149.48,
+      "end": 155.58,
+      "style": "title",
+      "content": {
+        "eyebrow": "Asymmetric payoff",
+        "title": "Don't be right often.",
+        "subtitle": "Be right BIG when you are right."
+      }
+    },
+    {
+      "id": 14,
+      "start": 155.58,
+      "end": 167.97,
+      "style": "highlight",
+      "content": {
+        "before": "Losing streaks of 5, 6, 7 in a row \u2014",
+        "highlight": "psychologically brutal."
+      }
+    },
+    {
+      "id": 15,
+      "start": 167.97,
+      "end": 172.01,
+      "style": "highlight",
+      "content": {
+        "before": "The single biggest killer of trend following:",
+        "highlight": "cutting winners short."
+      }
+    },
+    {
+      "id": 16,
+      "start": 172.01,
+      "end": 183.11,
+      "style": "compare",
+      "content": {
+        "heading": "Same trade \u00b7 different patience",
+        "cells": [
+          {
+            "label": "Cut at day 10",
+            "value": "+1R",
+            "tone": "bad"
+          },
+          {
+            "label": "Run to day 80",
+            "value": "+9R",
+            "tone": "good"
+          }
+        ],
+        "footnote": "Cut the winner and the edge is gone \u2014 it can't work."
+      }
+    },
+    {
+      "id": 17,
+      "start": 183.11,
+      "end": 189.05,
+      "style": "highlight",
+      "content": {
+        "before": "The system makes money.",
+        "highlight": "Your job is to not interfere with it."
+      }
+    },
+    {
+      "id": 18,
+      "start": 189.05,
+      "end": 207.88,
+      "style": "chartcompare",
+      "content": {
+        "chart": "clean-uptrend.json",
+        "heading": "What kills it: chop \u00b7 trend pays, chop whipsaws",
+        "left": {
+          "tag": "TREND",
+          "stat": "rides the move",
+          "indicators": [
+            50
+          ],
+          "trades": [
+            {
+              "i": 18,
+              "win": true
+            }
+          ]
+        },
+        "right": {
+          "tag": "CHOP",
+          "stat": "stopped out, over and over",
+          "indicators": [
+            3,
+            5,
+            8,
+            13,
+            20
+          ],
+          "trades": [
+            {
+              "i": 10,
+              "win": false
+            },
+            {
+              "i": 22,
+              "win": false
+            },
+            {
+              "i": 35,
+              "win": false
+            },
+            {
+              "i": 48,
+              "win": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 19,
+      "start": 207.88,
+      "end": 221.94,
+      "style": "compare",
+      "content": {
+        "heading": "Mirror-image failure modes",
+        "cells": [
+          {
+            "label": "Mean reversion fails in",
+            "value": "strong trends",
+            "tone": "bad"
+          },
+          {
+            "label": "Trend following fails in",
+            "value": "choppy ranges",
+            "tone": "bad"
+          }
+        ],
+        "footnote": "The market is usually in one or the other \u2014 rarely a balance."
+      }
+    },
+    {
+      "id": 20,
+      "start": 221.94,
+      "end": 238.68,
+      "style": "portfolio",
+      "content": {
+        "caption": "Trend + mean reversion: opposite behaviors \u2192 one smoother line."
+      }
+    },
+    {
+      "id": 21,
+      "start": 238.68,
+      "end": 246.92,
+      "style": "highlight",
+      "content": {
+        "before": "They profit from opposite market behaviors \u2014",
+        "highlight": "that's why both are the foundation."
+      }
+    },
+    {
+      "id": 22,
+      "start": 246.92,
+      "end": 279.27,
+      "style": "cards",
+      "content": {
+        "heading": "Match the tool to the asset",
+        "cards": [
+          {
+            "label": "Equities",
+            "sub": "Both \u2014 MR often has the edge",
+            "icon": "\ud83d\udcc8"
+          },
+          {
+            "label": "Gold",
+            "sub": "Trends beautifully",
+            "icon": "\ud83e\udd47"
+          },
+          {
+            "label": "Crypto",
+            "sub": "Trends on longer timeframes",
+            "icon": "\u20bf"
+          },
+          {
+            "label": "Commodities",
+            "sub": "Trend more than they revert",
+            "icon": "\ud83d\udee2\ufe0f"
+          }
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "start": 279.27,
+      "end": 291.73,
+      "style": "title",
+      "content": {
+        "eyebrow": "Next",
+        "title": "Breakouts, gaps & momentum.",
+        "subtitle": "The event-driven cousins. See you there."
+      }
+    }
+  ]
+}

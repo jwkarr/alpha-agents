@@ -1,0 +1,436 @@
+{
+  "title": "Audit Mindset (synced)",
+  "audio": "narration.m4a",
+  "aspectRatio": "9:16",
+  "theme": "midnight",
+  "slides": [
+    {
+      "id": 1,
+      "start": 0.41,
+      "end": 9.05,
+      "style": "title",
+      "content": {
+        "eyebrow": "The most important habit",
+        "title": "The audit mindset.",
+        "subtitle": "If it looks too good to be true\u2026"
+      },
+      "sfx": "swooshlong"
+    },
+    {
+      "id": 2,
+      "start": 9.05,
+      "end": 29.82,
+      "style": "equity",
+      "content": {
+        "curve": "toogood.json",
+        "series": "byPick",
+        "label": "fake",
+        "captions": [
+          {
+            "at": 0,
+            "text": "Amazing backtest\u2026 then it collapses. 20\u201330 times."
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "start": 29.82,
+      "end": 34.0,
+      "style": "highlight",
+      "content": {
+        "before": "If a backtest looks too good to be true,",
+        "highlight": "it almost certainly is."
+      }
+    },
+    {
+      "id": 4,
+      "start": 34.0,
+      "end": 35.56,
+      "style": "title",
+      "content": {
+        "eyebrow": "The audit mindset",
+        "title": "Default reaction: suspicion."
+      }
+    },
+    {
+      "id": 5,
+      "start": 35.56,
+      "end": 46.1,
+      "style": "stats",
+      "content": {
+        "heading": "When you see\u2026",
+        "stats": [
+          {
+            "value": "40%",
+            "label": "CAGR",
+            "tone": "bad"
+          },
+          {
+            "value": "90%",
+            "label": "win rate",
+            "tone": "bad"
+          },
+          {
+            "value": "3.0",
+            "label": "Sharpe",
+            "tone": "bad"
+          }
+        ],
+        "footnote": "Don't get excited. Get suspicious."
+      }
+    },
+    {
+      "id": 6,
+      "start": 46.1,
+      "end": 57.09,
+      "style": "highlight",
+      "content": {
+        "before": "Your first thought:",
+        "highlight": "where is this cheating?"
+      }
+    },
+    {
+      "id": 7,
+      "start": 57.09,
+      "end": 59.61,
+      "style": "highlight",
+      "content": {
+        "before": "Dramatically better than the pros?",
+        "highlight": "Not a goldmine \u2014 a bug."
+      }
+    },
+    {
+      "id": 8,
+      "start": 59.61,
+      "end": 62.69,
+      "style": "title",
+      "content": {
+        "eyebrow": "The usual suspects",
+        "title": "The most common bugs."
+      }
+    },
+    {
+      "id": 9,
+      "start": 62.69,
+      "end": 70.67,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bug 01",
+        "ghost": "01",
+        "title": "Look-ahead bias."
+      }
+    },
+    {
+      "id": 10,
+      "start": 70.67,
+      "end": 91.56,
+      "style": "bugbar",
+      "content": {
+        "mode": "lookahead",
+        "caption": "Signal off today's close, trade at today's open \u2014 you can't know the close yet."
+      }
+    },
+    {
+      "id": 11,
+      "start": 91.56,
+      "end": 107.92,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bug 02",
+        "ghost": "02",
+        "title": "Same-bar fills."
+      }
+    },
+    {
+      "id": 12,
+      "start": 107.92,
+      "end": 131.92,
+      "style": "bugbar",
+      "content": {
+        "mode": "samebar",
+        "caption": "Entry and exit on one bar \u2014 the engine assumes the best fill order."
+      }
+    },
+    {
+      "id": 13,
+      "start": 131.92,
+      "end": 133.52,
+      "style": "highlight",
+      "content": {
+        "before": "The edge wasn't real.",
+        "highlight": "The bug was the edge."
+      }
+    },
+    {
+      "id": 14,
+      "start": 133.52,
+      "end": 145.4,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bug 03",
+        "ghost": "03",
+        "title": "Inverted stops."
+      }
+    },
+    {
+      "id": 15,
+      "start": 145.4,
+      "end": 154.18,
+      "style": "bugbar",
+      "content": {
+        "mode": "invertedstop",
+        "caption": "A sign error puts the stop above entry \u2014 every stop fires as a 'win'."
+      }
+    },
+    {
+      "id": 16,
+      "start": 154.18,
+      "end": 165.07,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bug 04",
+        "ghost": "04",
+        "title": "Survivorship bias."
+      }
+    },
+    {
+      "id": 17,
+      "start": 165.07,
+      "end": 174.59,
+      "style": "compare",
+      "content": {
+        "heading": "Today's S&P 500, 20 yrs back",
+        "cells": [
+          {
+            "label": "In your data",
+            "value": "survivors",
+            "tone": "good"
+          },
+          {
+            "label": "Missing",
+            "value": "bankruptcies",
+            "tone": "bad"
+          }
+        ],
+        "footnote": "It can't pick a loser that isn't there."
+      }
+    },
+    {
+      "id": 18,
+      "start": 174.59,
+      "end": 183.37,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bug 05",
+        "ghost": "05",
+        "title": "Data leakage."
+      }
+    },
+    {
+      "id": 19,
+      "start": 183.37,
+      "end": 192.35,
+      "style": "highlight",
+      "content": {
+        "before": "Normalize over the whole set (incl. the test) \u2014",
+        "highlight": "the future leaks into the past."
+      }
+    },
+    {
+      "id": 20,
+      "start": 192.35,
+      "end": 210.66,
+      "style": "highlight",
+      "content": {
+        "before": "Reading the code catches some bugs \u2014",
+        "highlight": "not the ones that are self-consistent but impossible."
+      }
+    },
+    {
+      "id": 21,
+      "start": 210.66,
+      "end": 231.96,
+      "style": "chart",
+      "content": {
+        "chart": "demo.json",
+        "reveal": "full",
+        "captions": [
+          {
+            "at": 0,
+            "text": "Visual audit: pull up the actual trade and look with your eyes."
+          }
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "start": 231.96,
+      "end": 238.36,
+      "style": "highlight",
+      "content": {
+        "highlight": "Don't skip the visual step."
+      }
+    },
+    {
+      "id": 23,
+      "start": 238.36,
+      "end": 260.06,
+      "style": "highlight",
+      "content": {
+        "before": "And \u2014",
+        "highlight": "audit the audit. The fix can be wrong too."
+      }
+    },
+    {
+      "id": 24,
+      "start": 260.06,
+      "end": 274.92,
+      "style": "title",
+      "content": {
+        "eyebrow": "Bug 06 \u00b7 the silent one",
+        "ghost": "06",
+        "title": "Transaction costs."
+      }
+    },
+    {
+      "id": 25,
+      "start": 274.92,
+      "end": 283.38,
+      "style": "compare",
+      "content": {
+        "heading": "Same strategy",
+        "cells": [
+          {
+            "label": "Before costs",
+            "value": "15%",
+            "tone": "good"
+          },
+          {
+            "label": "After costs",
+            "value": "\u22122%",
+            "tone": "bad"
+          }
+        ],
+        "footnote": "Slippage + commissions + spread \u2248 0.5%/trade."
+      }
+    },
+    {
+      "id": 26,
+      "start": 283.38,
+      "end": 288.04,
+      "style": "highlight",
+      "content": {
+        "before": "An edge that only exists before costs",
+        "highlight": "is not an edge."
+      }
+    },
+    {
+      "id": 27,
+      "start": 288.04,
+      "end": 308.77,
+      "style": "title",
+      "content": {
+        "eyebrow": "The real reason it's hard",
+        "title": "The hardest part is emotional."
+      }
+    },
+    {
+      "id": 28,
+      "start": 308.77,
+      "end": 315.59,
+      "style": "highlight",
+      "content": {
+        "before": "So:",
+        "highlight": "be more skeptical of your wins than your losses."
+      }
+    },
+    {
+      "id": 29,
+      "start": 315.59,
+      "end": 319.73,
+      "style": "compare",
+      "content": {
+        "heading": "What the numbers are telling you",
+        "cells": [
+          {
+            "label": "Mediocre Sharpe",
+            "value": "probably true",
+            "tone": "good"
+          },
+          {
+            "label": "Spectacular",
+            "value": "assume it's lying",
+            "tone": "bad"
+          }
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "start": 319.73,
+      "end": 327.55,
+      "style": "highlight",
+      "content": {
+        "before": "The traders who survive",
+        "highlight": "kill their own ideas the hardest."
+      }
+    },
+    {
+      "id": 31,
+      "start": 327.55,
+      "end": 353.0,
+      "style": "checklist",
+      "content": {
+        "heading": "Before you celebrate \u2014 hunt the bug",
+        "items": [
+          {
+            "text": "Write down possible bugs",
+            "at": 334.92
+          },
+          {
+            "text": "Check them",
+            "at": 336.32
+          },
+          {
+            "text": "Look at individual trades",
+            "at": 336.96
+          },
+          {
+            "text": "Compare entry to bar range",
+            "at": 338.56
+          },
+          {
+            "text": "Verify the time zone",
+            "at": 341.22
+          },
+          {
+            "text": "Verify the data source",
+            "at": 342.84
+          }
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "start": 353.0,
+      "end": 354.66,
+      "style": "title",
+      "content": {
+        "title": "Paranoia is a survival trait.",
+        "subtitle": "In trading, anyway."
+      }
+    },
+    {
+      "id": 33,
+      "start": 354.66,
+      "end": 362.64,
+      "style": "title",
+      "content": {
+        "eyebrow": "Next",
+        "title": "Simplicity wins.",
+        "subtitle": "See you there."
+      }
+    }
+  ]
+}
