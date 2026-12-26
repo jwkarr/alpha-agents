@@ -41,6 +41,10 @@ INTRADAY_STRATEGIES = [
 FUTURES_DATA = {
     "NQ": "data/intraday/NQ_5m.parquet",
     "ES": "data/intraday/ES_5m.parquet",
+    "YM": "data/intraday/YM_5m.parquet",
+    "RTY": "data/intraday/RTY_5m.parquet",
+    "GC": "data/intraday/GC_5m.parquet",
+    "CL": "data/intraday/CL_5m.parquet",
 }
 
 IS_DAYS = 90  # trading days for in-sample
